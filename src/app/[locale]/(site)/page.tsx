@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { MobileBookBar } from "@/components/site/MobileBookBar";
 import { Reveal } from "@/components/site/motion/Reveal";
 import { Ridges } from "@/components/site/motion/Ridges";
-import { Topography } from "@/components/site/motion/Topography";
+import { Tais } from "@/components/site/motion/Tais";
 import { QuickSearch } from "@/components/site/QuickSearch";
 import { VehiclePhoto } from "@/components/site/VehiclePhoto";
 import { ButtonLink, Container } from "@/components/ui";
@@ -95,12 +95,13 @@ export default async function HomePage({ params }: Props) {
     <>
       <MobileBookBar targetId="hero-search" label={t("Nav.bookNow")} hint={t("Home.barHint")} />
 
-      {/* ───────────── 1 · Hero: ridges, glow and contours as parallax layers, the car, copy and a feature strip ───────────── */}
+      {/* ───────────── 1 · Hero: ridges, a tais pattern field and a disc as parallax layers, the car, copy and a feature strip ───────────── */}
       <section className="relative isolate overflow-clip bg-gradient-to-b from-gold-500/[0.12] via-ivory to-ivory">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div data-parallax="0.12" className="absolute right-[4%] top-[6%] size-[520px] rounded-full bg-gold-500/25 blur-3xl" />
-          <div data-parallax="-0.08" className="absolute -right-40 -top-32 w-[960px] max-w-none text-navy-900/[0.06]">
-            <Topography />
+          {/* Tais pattern field + a gradient disc, centred behind the car. */}
+          <div data-parallax="-0.06" className="absolute -right-[30%] top-[28%] aspect-square w-[640px] max-w-none text-navy-900/[0.16] md:right-0 md:-top-24 md:w-[860px]">
+            <div className="absolute inset-[22%] rounded-full bg-gradient-to-br from-gold-500/45 via-gold-500/[0.12] to-transparent ring-1 ring-gold-500/30" />
+            <Tais className="absolute inset-0" />
           </div>
           <div data-parallax="0.03" className="absolute inset-x-0 bottom-0 h-[46%] text-navy-900/[0.07]">
             <Ridges layer={1} className="size-full" />
@@ -314,8 +315,8 @@ export default async function HomePage({ params }: Props) {
       {/* ───────────── 4 · How it works: a dark band for rhythm; glass cards, outlined numerals, a line that draws on scroll ───────────── */}
       <section className="relative isolate mt-28 overflow-clip bg-navy-900 py-24 text-white md:mt-40 md:py-32" aria-labelledby="steps-title">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div data-parallax="-0.09" className="absolute -left-48 top-0 w-[1000px] max-w-none text-white/[0.07]">
-            <Topography />
+          <div data-parallax="-0.09" className="absolute -left-48 top-0 w-[1000px] max-w-none text-white/[0.045]">
+            <Tais gold={0.09} />
           </div>
           <div data-parallax="0.1" className="absolute -right-24 top-1/3 size-[480px] rounded-full bg-gold-500/15 blur-3xl" />
         </div>
@@ -362,8 +363,8 @@ export default async function HomePage({ params }: Props) {
       {/* ───────────── 6 · FAQ: icon cards, first one open, a contact card that follows the scroll ───────────── */}
       <section className="relative isolate mt-28 md:mt-40" aria-labelledby="faq-title">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-clip">
-          <div data-parallax="-0.08" className="absolute -left-56 top-0 w-[900px] max-w-none text-navy-900/[0.05]">
-            <Topography />
+          <div data-parallax="-0.08" className="absolute -left-56 top-0 w-[900px] max-w-none text-navy-900/[0.09]">
+            <Tais gold={0.3} />
           </div>
         </div>
         <Container>
@@ -420,8 +421,8 @@ export default async function HomePage({ params }: Props) {
       {/* `-mb-24` cancels the footer's top margin, so the two dark areas touch with no ivory gap. */}
       <section className="relative isolate -mb-24 mt-24 overflow-clip bg-navy-900 py-16 text-white md:mt-32 md:py-20" aria-labelledby="why-title">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div data-parallax="-0.1" className="absolute left-1/2 top-1/2 w-[1100px] max-w-none -translate-x-1/2 -translate-y-1/2 text-white/[0.06]">
-            <Topography />
+          <div data-parallax="-0.1" className="absolute left-1/2 top-1/2 w-[1100px] max-w-none -translate-x-1/2 -translate-y-1/2 text-white/[0.04]">
+            <Tais gold={0.08} />
           </div>
           <div data-parallax="0.1" className="absolute -right-24 -top-24 size-[360px] rounded-full bg-gold-500/15 blur-3xl" />
         </div>
