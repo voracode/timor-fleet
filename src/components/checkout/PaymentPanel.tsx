@@ -77,10 +77,10 @@ export function PaymentPanel({
   return (
     <section className="grid gap-5">
       <div className="flex items-end justify-between gap-4">
-        <h2 className="font-display text-xl font-bold text-navy-900">{t("payTitle")}</h2>
+        <h2 className="font-display text-xl text-navy-900">{t("payTitle")}</h2>
         <p className="text-right text-sm text-muted">
           {t("amountDue")}
-          <span className="block text-2xl font-extrabold text-crimson-700">{formatUSD(amount)}</span>
+          <span className="block font-display text-3xl font-semibold text-navy-900">{formatUSD(amount)}</span>
         </p>
       </div>
       <p className="-mt-2 text-xs text-muted">{t("depositLater", { amount: formatUSD(deposit) })}</p>

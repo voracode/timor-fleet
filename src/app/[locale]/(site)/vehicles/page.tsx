@@ -1,10 +1,12 @@
-import { Settings2, Users } from "lucide-react";
+import { ArrowUpRight, Settings2, Users } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Reveal } from "@/components/site/motion/Reveal";
+import { PageHero } from "@/components/site/PageHero";
 import { VehiclePhoto } from "@/components/site/VehiclePhoto";
 import { QuickSearch } from "@/components/site/QuickSearch";
-import { Alert, Badge, Card, Container, cn } from "@/components/ui";
+import { Alert, Badge, Container, cn } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { routing, toLocale, type Locale } from "@/i18n/routing";
 import { defaultRentalRange, minPickupInput } from "@/lib/datetime/defaults";
@@ -62,85 +64,92 @@ export default async function VehiclesPage({ params, searchParams }: Props) {
   const rangeQuery = window ? { start: defaults.start, end: defaults.end, serviceType } : {};
 
   return (
-    <Container className="py-10">
-      <h1 className="font-display text-3xl font-extrabold text-navy-900 sm:text-4xl">{t("Fleet.title")}</h1>
-      <p className="mt-2 text-muted">
-        {window ? t("Fleet.availableFor", { start: formatDateTime(window.start, locale as Locale, "dateTime"), end: formatDateTime(window.end, locale as Locale, "dateTime") }) : t("Fleet.subtitleAll")}
-      </p>
+    <>
+      <PageHero
+        eyebrow={t("Home.fleetEyebrow")}
+        title={t("Fleet.title")}
+        overlap
+        lead={window ? t("Fleet.availableFor", { start: formatDateTime(window.start, locale as Locale, "dateTime"), end: formatDateTime(window.end, locale as Locale, "dateTime") }) : t("Fleet.subtitleAll")}
+      />
 
-      <QuickSearch className="mt-6" defaults={defaults} minStart={minPickupInput()} leadMinutes={RENTAL_POLICY.minLeadMinutes} category={category} />
+      <Container className="relative -mt-20 md:-mt-24">
+        <QuickSearch defaults={defaults} minStart={minPickupInput()} leadMinutes={RENTAL_POLICY.minLeadMinutes} category={category} />
 
-      {errorCode && (
-        <Alert tone="danger" className="mt-4">
-          {isKnownErrorCode(errorCode) ? t(`Errors.codes.${errorCode}`) : t("Errors.generic")}
-        </Alert>
-      )}
+        {errorCode && (
+          <Alert tone="danger" className="mt-4">
+            {isKnownErrorCode(errorCode) ? t(`Errors.codes.${errorCode}`) : t("Errors.generic")}
+          </Alert>
+        )}
 
-      {/* Category filter */}
-      <nav aria-label={t("Enums.vehicleCategory.SUV.name")} className="mt-8 flex flex-wrap gap-2">
-        {[undefined, ...CATEGORIES].map((c) => (
-          <Link
-            key={c ?? "all"}
-            href={{ pathname: "/vehicles", query: { ...rangeQuery, ...(c ? { category: c } : {}) } }}
-            aria-current={c === category ? "true" : undefined}
-            className={cn(
-              "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors",
-              c === category ? "border-navy-900 bg-navy-900 text-white" : "border-line bg-white text-navy-900 hover:bg-surface",
-            )}
-          >
-            {c ? t(`Enums.vehicleCategory.${c}.name`) : t("Fleet.allCategories")}
-          </Link>
-        ))}
-      </nav>
+        {/* Category filter */}
+        <nav aria-label={t("Enums.vehicleCategory.SUV.name")} className="mt-10 flex flex-wrap gap-2">
+          {[undefined, ...CATEGORIES].map((c) => (
+            <Link
+              key={c ?? "all"}
+              href={{ pathname: "/vehicles", query: { ...rangeQuery, ...(c ? { category: c } : {}) } }}
+              aria-current={c === category ? "true" : undefined}
+              className={cn(
+                "rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900",
+                c === category ? "border-navy-900 bg-navy-900 text-white" : "border-navy-900/15 text-navy-900 hover:border-navy-900 hover:bg-navy-900 hover:text-white",
+              )}
+            >
+              {c ? t(`Enums.vehicleCategory.${c}.name`) : t("Fleet.allCategories")}
+            </Link>
+          ))}
+        </nav>
 
-      {sorted.length === 0 ? (
-        <p className="mt-10 text-muted">{t("Catalog.noResults")}</p>
-      ) : (
-        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {sorted.map((v) => {
-            const available = free ? free.has(v.id) : true;
-            const image = parseImages(v.imagesJson)[0];
-            const quote = window ? calculateQuote(v, window.start, window.end) : null;
-            return (
-              <li key={v.id}>
-                <Link href={{ pathname: `/vehicles/${v.id}`, query: rangeQuery }} className="group block h-full">
-                  <Card className={cn("flex h-full flex-col overflow-hidden transition-shadow group-hover:shadow-lg", !available && "opacity-70")}>
-                    <div className="relative aspect-[16/10] bg-slate-50">
-                      <VehiclePhoto image={image} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" fallbackAlt={vehicleName(v.brand, v.model)} className={cn("transition-transform duration-300 group-hover:scale-105", !available && "grayscale")} />
-                      <Badge tone="gold" className="absolute left-3 top-3 bg-white/95 text-navy-900 shadow">
-                        {t(`Enums.vehicleCategory.${v.category}.name`)}
-                      </Badge>
-                      {!available && <Badge tone="danger" className="absolute right-3 top-3">{t("Fleet.unavailable")}</Badge>}
-                    </div>
-                    <div className="flex flex-1 flex-col p-5">
-                      <h2 className="font-display text-xl font-bold text-navy-900">{vehicleName(v.brand, v.model)}</h2>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-                        <span className="inline-flex items-center gap-1.5"><Users className="size-4" aria-hidden />{t("Units.seats", { count: v.seatCapacity })}</span>
-                        <span className="inline-flex items-center gap-1.5"><Settings2 className="size-4" aria-hidden />{t(`Enums.transmission.${v.transmission}`)}</span>
-                      </p>
-                      <div className="mt-auto flex items-end justify-between pt-4">
-                        <p className="text-sm text-muted">
-                          {quote ? (
-                            <>
-                              <span className="text-2xl font-extrabold text-crimson-700">{formatUSD(quote.totalAmount)}</span>
-                              <span className="ml-1">· {t("Units.days", { count: quote.days })}</span>
-                            </>
-                          ) : (
-                            <>
-                              {t("Fleet.dailyFrom")} <span className="text-2xl font-extrabold text-crimson-700">{formatUSD(v.basePricePerDay.toString())}</span>/{t("Units.perDay")}
-                            </>
-                          )}
+        {sorted.length === 0 ? (
+          <p className="mt-12 rounded-3xl border border-dashed border-navy-900/20 p-10 text-center text-muted">{t("Catalog.noResults")}</p>
+        ) : (
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {sorted.map((v, i) => {
+              const available = free ? free.has(v.id) : true;
+              const image = parseImages(v.imagesJson)[0];
+              const quote = window ? calculateQuote(v, window.start, window.end) : null;
+              return (
+                <Reveal as="li" key={v.id} delay={i % 3} className="h-full">
+                  <Link href={{ pathname: `/vehicles/${v.id}`, query: rangeQuery }} className="group block h-full">
+                    <div className={cn("flex h-full flex-col overflow-clip rounded-3xl border border-navy-900/10 bg-white", !available && "opacity-70")}>
+                      <div className="relative aspect-[4/3] overflow-clip bg-slate-100">
+                        <VehiclePhoto image={image} sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw" fallbackAlt={vehicleName(v.brand, v.model)} className={cn(!available && "grayscale")} />
+                        {!available && <Badge tone="danger" className="absolute right-4 top-4">{t("Fleet.unavailable")}</Badge>}
+                      </div>
+                      <div className="flex flex-1 flex-col p-6">
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-700">{t(`Enums.vehicleCategory.${v.category}.name`)}</p>
+                        <h2 className="mt-2 font-display text-2xl text-navy-900">{vehicleName(v.brand, v.model)}</h2>
+                        <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+                          <span className="inline-flex items-center gap-1.5"><Users className="size-4" aria-hidden />{t("Units.seats", { count: v.seatCapacity })}</span>
+                          <span className="inline-flex items-center gap-1.5"><Settings2 className="size-4" aria-hidden />{t(`Enums.transmission.${v.transmission}`)}</span>
                         </p>
-                        <span className="text-sm font-semibold text-navy-900 group-hover:text-crimson-700">{available ? t("Catalog.viewDetails") : t("Fleet.unavailable")} →</span>
+                        <div className="mt-auto pt-6">
+                        <div className="flex items-end justify-between border-t border-navy-900/10 pt-5">
+                          <p className="text-sm text-muted">
+                            {quote ? (
+                              <>
+                                <span className="font-display text-2xl font-semibold text-navy-900">{formatUSD(quote.totalAmount)}</span>
+                                <span className="ml-1">· {t("Units.days", { count: quote.days })}</span>
+                              </>
+                            ) : (
+                              <>
+                                {t("Fleet.dailyFrom")} <span className="font-display text-2xl font-semibold text-navy-900">{formatUSD(v.basePricePerDay.toString())}</span>/{t("Units.perDay")}
+                              </>
+                            )}
+                          </p>
+                          <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-full bg-navy-900 text-white transition-colors", available ? "group-hover:bg-crimson-600" : "bg-slate-400")}>
+                            <ArrowUpRight className="size-4" aria-hidden />
+                          </span>
+                        </div>
+                        </div>
                       </div>
                     </div>
-                  </Card>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </Container>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </ul>
+        )}
+      </Container>
+      <div className="pb-24" />
+    </>
   );
 }

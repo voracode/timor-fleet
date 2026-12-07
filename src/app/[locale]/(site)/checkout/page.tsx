@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { CheckoutFlow } from "@/components/checkout/CheckoutFlow";
+import { PageHero } from "@/components/site/PageHero";
 import { Alert, ButtonLink, Container } from "@/components/ui";
 import { routing, toLocale } from "@/i18n/routing";
 import { isKnownErrorCode } from "@/lib/errors";
@@ -80,9 +81,10 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
   const toInput = (d: Date) => d.toISOString();
 
   return (
-    <Container className="py-10">
-      <h1 className="font-display text-3xl font-extrabold text-navy-900 sm:text-4xl">{t("Checkout.title")}</h1>
-      <div className="mt-8">
+    <>
+    <PageHero eyebrow={vehicleName(vehicle.brand, vehicle.model)} title={t("Checkout.title")} />
+    <Container className="relative -mt-6 pb-24 md:-mt-8">
+      <div>
         <CheckoutFlow
           vehicle={{ id: vehicle.id, name: vehicleName(vehicle.brand, vehicle.model), image: parseImages(vehicle.imagesJson)[0] }}
           params={{ start: sp.start ?? "", end: sp.end ?? "", serviceType }}
@@ -96,5 +98,6 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
         />
       </div>
     </Container>
+    </>
   );
 }

@@ -53,8 +53,9 @@ export function Container({ className, ...rest }: ComponentProps<"div">) {
   return <div {...rest} className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", className)} />;
 }
 
-export function Card({ className, ...rest }: ComponentProps<"div">) {
-  return <div {...rest} className={cn("rounded-2xl border border-line bg-white shadow-sm", className)} />;
+/** `soft` is the public-site look: larger radius, hairline border, no shadow. The default stays compact for dashboards. */
+export function Card({ className, soft, ...rest }: ComponentProps<"div"> & { soft?: boolean }) {
+  return <div {...rest} className={cn(soft ? "rounded-3xl border border-navy-900/10 bg-white" : "rounded-2xl border border-line bg-white shadow-sm", className)} />;
 }
 
 export function SectionHeading({ eyebrow, title, className }: { eyebrow?: string; title: string; className?: string }) {

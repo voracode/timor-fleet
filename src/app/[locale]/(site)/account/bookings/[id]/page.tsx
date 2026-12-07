@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { BookingActions } from "@/components/site/BookingActions";
+import { PageHero } from "@/components/site/PageHero";
 import { VehiclePhoto } from "@/components/site/VehiclePhoto";
 import { Badge, ButtonLink, Card, Container, STATUS_TONE } from "@/components/ui";
 import { Link, redirect } from "@/i18n/navigation";
@@ -62,19 +63,16 @@ export default async function BookingDetailPage({ params }: Props) {
   const image = parseImages(b.vehicle.images)[0];
 
   return (
-    <Container className="max-w-4xl py-10">
-      <Link href="/account" className="text-sm font-semibold text-muted hover:text-navy-900">← {t("Account.backToList")}</Link>
-
-      <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t("Account.booking")} {b.bookingCode}</p>
-          <h1 className="font-display text-3xl font-extrabold text-navy-900">{vehicleName(b.vehicle.brand, b.vehicle.model)}</h1>
+    <>
+      <PageHero eyebrow={`${t("Account.booking")} ${b.bookingCode}`} title={vehicleName(b.vehicle.brand, b.vehicle.model)}>
+        <div className="mt-5 flex flex-wrap items-center gap-4">
+          <Badge tone={STATUS_TONE[b.status]} className="text-sm">{t(`Enums.bookingStatus.${b.status}`)}</Badge>
+          <Link href="/account" className="text-sm font-semibold text-navy-900 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900">← {t("Account.backToList")}</Link>
         </div>
-        <Badge tone={STATUS_TONE[b.status]} className="text-sm">{t(`Enums.bookingStatus.${b.status}`)}</Badge>
-      </div>
-
-      <div className="mt-6 grid gap-6 md:grid-cols-[1fr_1.2fr]">
-        <Card className="overflow-hidden self-start">
+      </PageHero>
+    <Container className="relative -mt-6 max-w-4xl pb-24 md:-mt-8">
+      <div className="grid gap-6 md:grid-cols-[1fr_1.2fr]">
+        <Card soft className="overflow-clip self-start">
           <div className="relative aspect-[16/10] bg-slate-50">
             <VehiclePhoto image={image} sizes="(min-width: 768px) 40vw, 100vw" fallbackAlt={vehicleName(b.vehicle.brand, b.vehicle.model)} />
           </div>
@@ -89,22 +87,22 @@ export default async function BookingDetailPage({ params }: Props) {
         </Card>
 
         <div className="grid gap-6 self-start">
-          <Card className="p-5">
-            <h2 className="font-display text-lg font-bold text-navy-900">{t("Account.total")}</h2>
+          <Card soft className="p-6">
+            <h2 className="font-display text-xl text-navy-900">{t("Account.total")}</h2>
             <dl className="mt-3 space-y-2 text-sm">
               <Row label={t("Admin.booking.base")} value={formatUSD(b.amounts.base)} />
               <Row label={t("Admin.booking.extra")} value={formatUSD(b.amounts.extraFees)} muted />
               {Number(b.amounts.overtime) > 0 && <Row label={t("Admin.booking.overtime")} value={formatUSD(b.amounts.overtime)} />}
               <div className="flex items-baseline justify-between border-t border-line pt-3">
                 <dt className="font-bold text-navy-900">{t("Account.total")}</dt>
-                <dd className="text-2xl font-extrabold text-crimson-700">{formatUSD(b.amounts.total)}</dd>
+                <dd className="font-display text-3xl font-semibold text-navy-900">{formatUSD(b.amounts.total)}</dd>
               </div>
               <Row label={t("Account.deposit")} value={formatUSD(b.amounts.deposit)} muted />
             </dl>
           </Card>
 
-          <Card className="p-5">
-            <h2 className="font-display text-lg font-bold text-navy-900">{t("Account.payments")}</h2>
+          <Card soft className="p-6">
+            <h2 className="font-display text-xl text-navy-900">{t("Account.payments")}</h2>
             {b.payments.length === 0 ? (
               <p className="mt-2 text-sm text-muted">{t("Account.noPayments")}</p>
             ) : (
@@ -126,8 +124,10 @@ export default async function BookingDetailPage({ params }: Props) {
           </Card>
 
           {b.serviceType === "SELF_DRIVE" && (
-            <Card className="flex items-center gap-3 p-5">
-              <ShieldCheck className="size-6 text-crimson-600" aria-hidden />
+            <Card soft className="flex items-center gap-4 p-6">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-gold-500/50 bg-gold-500/10 text-gold-700">
+                <ShieldCheck className="size-5" aria-hidden />
+              </span>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t("Account.identity")}</p>
                 <p className="font-semibold text-navy-900">{kycLabel}</p>
@@ -147,6 +147,7 @@ export default async function BookingDetailPage({ params }: Props) {
         </div>
       </div>
     </Container>
+    </>
   );
 }
 

@@ -36,7 +36,7 @@ export function AuthForm({ onSuccess, initialMode = "signIn" }: { onSuccess: () 
 
   return (
     <form onSubmit={submit} className="grid gap-4" noValidate={false}>
-      <h2 className="font-display text-xl font-bold text-navy-900">{mode === "signIn" ? t("signInTitle") : t("registerTitle")}</h2>
+      <h2 className="display text-3xl text-navy-900">{mode === "signIn" ? t("signInTitle") : t("registerTitle")}</h2>
       {mode === "register" && (
         <>
           <Field label={t("name")} htmlFor={`${id}-name`}>

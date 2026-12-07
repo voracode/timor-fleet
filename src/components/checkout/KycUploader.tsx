@@ -126,7 +126,7 @@ export function KycUploader({ onSaved }: { onSaved: () => void }) {
   return (
     <section aria-labelledby={`${id}-title`} className="grid gap-5">
       <div>
-        <h2 id={`${id}-title`} className="flex items-center gap-2 font-display text-xl font-bold text-navy-900">
+        <h2 id={`${id}-title`} className="flex items-center gap-2 font-display text-xl text-navy-900">
           <ShieldCheck className="size-5 text-crimson-600" aria-hidden />
           {t("kycTitle")}
         </h2>

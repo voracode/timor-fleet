@@ -77,7 +77,7 @@ export function CheckoutFlow(p: CheckoutProps) {
     <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr]">
       {/* Main column */}
       <div className="order-2 lg:order-1">
-        <Card className="p-5 sm:p-7">
+        <Card soft className="p-5 sm:p-8">
           {stage === "confirmed" && booking && (
             <Done icon={<CheckCircle2 className="size-10 text-emerald-600" aria-hidden />} title={t("confirmedTitle")} body={t("confirmedBody")} code={booking.bookingCode} bookingId={booking.id} />
           )}
@@ -149,12 +149,12 @@ export function CheckoutFlow(p: CheckoutProps) {
 
       {/* Summary */}
       <aside className="order-1 lg:order-2 lg:sticky lg:top-24 lg:self-start">
-        <Card className="overflow-hidden">
+        <Card soft className="overflow-clip">
           <div className="relative aspect-[16/9] bg-slate-50">
             <VehiclePhotoClient image={p.vehicle.image} alt={p.vehicle.name} />
           </div>
           <div className="p-5">
-            <h2 className="font-display text-lg font-bold text-navy-900">{t("summary")}</h2>
+            <h2 className="font-display text-xl text-navy-900">{t("summary")}</h2>
             <p className="mt-1 text-lg font-semibold text-navy-900">{p.vehicle.name}</p>
             <dl className="mt-3 space-y-2 text-sm">
               <SummaryRow label={t("pickup")} value={fmt(p.window.start)} />
@@ -162,7 +162,7 @@ export function CheckoutFlow(p: CheckoutProps) {
               <SummaryRow label={t("service")} value={tEnum(p.params.serviceType)} />
               <div className="flex items-baseline justify-between border-t border-line pt-3">
                 <dt className="font-bold text-navy-900">{t("amountDue")}</dt>
-                <dd className={cn("text-2xl font-extrabold text-crimson-700")}>{formatUSD(p.quote.totalAmount)}</dd>
+                <dd className={cn("font-display text-3xl font-semibold text-navy-900")}>{formatUSD(p.quote.totalAmount)}</dd>
               </div>
             </dl>
             <p className="mt-2 text-xs text-muted">{tSearch("timezoneNote")}</p>
@@ -190,7 +190,7 @@ function Done({ icon, title, body, code, bookingId }: { icon: React.ReactNode; t
   return (
     <div className="grid justify-items-center gap-3 py-6 text-center">
       {icon}
-      <h2 className="font-display text-2xl font-extrabold text-navy-900">{title}</h2>
+      <h2 className="font-display text-2xl text-navy-900">{title}</h2>
       <p className="max-w-md text-slate-700">{body}</p>
       <p className="rounded-full bg-surface px-4 py-1.5 text-sm">
         {t("reference")}: <strong className="text-navy-900">{code}</strong>
