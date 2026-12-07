@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { z } from "zod";
+import { DateTimeField } from "@/components/site/DateTimeField";
 import { VehiclePhoto } from "@/components/site/VehiclePhoto";
 import { Alert, Badge, ButtonLink, Button, Card, Container, Field, Input, Select, cn } from "@/components/ui";
 import { Link, getPathname } from "@/i18n/navigation";
@@ -142,13 +143,13 @@ export default async function VehicleDetailPage({ params, searchParams }: Props)
             <form action={formAction} method="get" className="grid gap-3">
               <h2 className="font-display text-lg font-bold text-navy-900">{t("Vehicle.yourDates")}</h2>
               <Field label={t("Search.startDateTime")} htmlFor="start">
-                <Input id="start" name="start" type="datetime-local" required min={minPickupInput()} defaultValue={startValue} />
+                <DateTimeField id="start" name="start" required min={minPickupInput()} defaultValue={startValue} />
               </Field>
               <Field label={t("Search.endDateTime")} htmlFor="end">
-                <Input id="end" name="end" type="datetime-local" required min={startValue} defaultValue={endValue} />
+                <DateTimeField id="end" name="end" required min={startValue} defaultValue={endValue} />
               </Field>
               <Field label={t("Search.serviceType")} htmlFor="serviceType">
-                <Select id="serviceType" name="serviceType" defaultValue={serviceType}>
+                <Select id="serviceType" name="serviceType" className="h-12" defaultValue={serviceType}>
                   <option value="SELF_DRIVE">{t("Enums.serviceType.SELF_DRIVE")}</option>
                   <option value="WITH_DRIVER">{t("Enums.serviceType.WITH_DRIVER")}</option>
                 </Select>

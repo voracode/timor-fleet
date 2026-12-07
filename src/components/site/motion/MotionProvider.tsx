@@ -10,32 +10,27 @@ import { registerLenis } from "./scroll";
  *   data-reveal            fade-in + slide-up once, when scrolled into view   (data-reveal style --d for a stagger delay)
  *   data-parallax="0.12"   moves at a different speed than the scroll (negative = opposite direction)
  *   data-progress="x|y"    a line that "draws" as the section scrolls past
- *   data-magnetic          pulled toward the pointer
- *   data-tilt              micro 3D tilt + radial spotlight that follows the pointer
  *
- * The mouse pointer itself is left alone: the browser's normal cursor is always used.
+ * Nothing reacts to the mouse pointer: no custom cursor, tilt, spotlight or magnetic buttons.
  *
- * Performance: pointer/scroll handlers only record numbers; one requestAnimationFrame per frame does all reads, then
- * all writes, and the only properties ever written are transform / opacity (+ CSS variables that feed a transform).
+ * Performance: scroll handlers only record numbers; one requestAnimationFrame per frame does all reads, then
+ * all writes, and the only properties ever written are transform / opacity.
  *
- * Accessibility: with `prefers-reduced-motion: reduce` nothing moves — no smooth scroll, parallax, tilt or magnet;
- * content is simply visible. The effects that need a mouse never run on touch screens.
+ * Accessibility: with `prefers-reduced-motion: reduce` nothing moves — no smooth scroll or parallax;
+ * content is simply visible.
  */
 export function MotionProvider() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     let stop = () => {};
     const apply = () => {
       stop();
-      stop = start({ reduced: reduce.matches, mouse: fine.matches });
+      stop = start({ reduced: reduce.matches });
     };
     apply();
     reduce.addEventListener("change", apply);
-    fine.addEventListener("change", apply);
     return () => {
       reduce.removeEventListener("change", apply);
-      fine.removeEventListener("change", apply);
       stop();
     };
   }, []);
@@ -45,17 +40,15 @@ export function MotionProvider() {
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
-function start({ reduced, mouse }: { reduced: boolean; mouse: boolean }) {
+function start({ reduced }: { reduced: boolean }) {
   const root = document.documentElement;
   const cleanups: Array<() => void> = [];
   const parallax = new Set<HTMLElement>();
   const progress = new Set<HTMLElement>();
   let frame = 0;
-  let pointer = { x: -1000, y: -1000, seen: false };
   let lastY = window.scrollY;
 
   // ───────────── the single per-frame update ─────────────
-  const magnets = new Map<HTMLElement, { x: number; y: number }>();
   const tick = () => {
     frame = 0;
     const vh = window.innerHeight;
@@ -70,26 +63,10 @@ function start({ reduced, mouse }: { reduced: boolean; mouse: boolean }) {
       const box = (el.parentElement ?? el).getBoundingClientRect();
       return { el, p: clamp((vh * 0.78 - box.top) / Math.max(box.height, 1), 0, 1) };
     });
-    const mag =
-      mouse && pointer.seen
-        ? [...magnets].map(([el, cur]) => {
-            const r = el.getBoundingClientRect();
-            const cx = r.left + r.width / 2 - cur.x;
-            const cy = r.top + r.height / 2 - cur.y;
-            const near = Math.abs(pointer.x - cx) < r.width / 2 + 70 && Math.abs(pointer.y - cy) < r.height / 2 + 70;
-            return { el, cur, x: near ? clamp((pointer.x - cx) * 0.3, -12, 12) : 0, y: near ? clamp((pointer.y - cy) * 0.3, -10, 10) : 0 };
-          })
-        : [];
 
     // writes
     for (const { el, y } of par) el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
     for (const { el, p } of prog) el.style.transform = el.dataset.progress === "y" ? `scale(1, ${p.toFixed(3)})` : `scale(${p.toFixed(3)}, 1)`;
-    for (const m of mag) {
-      if (Math.abs(m.cur.x - m.x) < 0.2 && Math.abs(m.cur.y - m.y) < 0.2) continue;
-      m.cur.x = m.x;
-      m.cur.y = m.y;
-      m.el.style.transform = `translate3d(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px, 0)`;
-    }
   };
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(tick);
@@ -152,10 +129,6 @@ function start({ reduced, mouse }: { reduced: boolean; mouse: boolean }) {
       if (reduced) continue; // reduced motion: nothing is observed, so nothing is hidden or moved
       io.observe(el);
     }
-    if (mouse && !reduced) {
-      for (const el of document.querySelectorAll<HTMLElement>("[data-magnetic]")) if (!magnets.has(el)) magnets.set(el, { x: 0, y: 0 });
-      for (const el of magnets.keys()) if (!el.isConnected) magnets.delete(el);
-    }
   };
   scan();
   let scanQueued = false;
@@ -174,10 +147,8 @@ function start({ reduced, mouse }: { reduced: boolean; mouse: boolean }) {
     if (frame) cancelAnimationFrame(frame);
     for (const el of parallax) el.style.transform = "";
     for (const el of progress) el.style.transform = "";
-    for (const el of magnets.keys()) el.style.transform = "";
     parallax.clear();
     progress.clear();
-    magnets.clear();
   });
 
   // ───────────── smooth scrolling ─────────────
@@ -194,42 +165,6 @@ function start({ reduced, mouse }: { reduced: boolean; mouse: boolean }) {
       registerLenis(null);
       cancelAnimationFrame(raf);
       lenis.destroy();
-    });
-  }
-
-  // ───────────── mouse-only effects ─────────────
-  if (mouse && !reduced) {
-    // Magnet pull + card tilt/spotlight share one pointer listener.
-    let hot: HTMLElement | null = null;
-    const release = () => {
-      if (!hot) return;
-      hot.classList.remove("is-hot");
-      hot.style.removeProperty("--rx");
-      hot.style.removeProperty("--ry");
-      hot = null;
-    };
-    const onPointer = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      pointer = { x: e.clientX, y: e.clientY, seen: true };
-      const card = e.target instanceof Element ? e.target.closest<HTMLElement>("[data-tilt]") : null;
-      if (card !== hot) release();
-      if (card) {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        card.classList.add("is-hot");
-        card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`);
-        card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
-        card.style.setProperty("--rx", `${((0.5 - py) * 7).toFixed(2)}deg`);
-        card.style.setProperty("--ry", `${((px - 0.5) * 9).toFixed(2)}deg`);
-        hot = card;
-      }
-      schedule();
-    };
-    document.addEventListener("pointermove", onPointer, { passive: true });
-    cleanups.push(() => {
-      document.removeEventListener("pointermove", onPointer);
-      release();
     });
   }
 

@@ -102,12 +102,25 @@ html[data-nav="hidden"] .site-header:not(:focus-within) {
   display: none;
 }
 
-/* FAQ accordion chevron turns when open. */
-details[open] > summary .faq-chevron {
-  transform: rotate(180deg);
+/* FAQ accordion: the plus turns into a cross, and the answer fades/slides in (transform + opacity only). */
+.faq-plus {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, border-color 0.3s, color 0.3s;
 }
-.faq-chevron {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+details[open] > summary .faq-plus {
+  transform: rotate(45deg);
+}
+details[open] > .faq-body {
+  animation: faq-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes faq-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ───────────────────────── motion (all animated properties are transform / opacity) ───────────────────────── */
@@ -131,39 +144,27 @@ details[open] > summary .faq-chevron {
   }
 }
 
-/* Magnetic buttons + tilt/spotlight cards: only for a real mouse. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-magnetic] {
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, color 0.2s, border-color 0.2s;
+/* Back-to-top: a gold ring that expands and fades (transform + opacity only), only while the button is visible. */
+.btt::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-gold-500);
+  opacity: 0;
+  pointer-events: none;
+}
+.btt[data-show="1"]::before {
+  animation: btt-pulse 2.2s ease-out infinite;
+}
+@keyframes btt-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
   }
-
-  [data-tilt] {
-    position: relative;
-    overflow: hidden;
-    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  [data-tilt].is-hot {
-    transition-duration: 0.15s;
-  }
-  /* Spotlight: a soft radial glow that is MOVED with transform (never repainted as a changing gradient). */
-  [data-tilt]::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 460px;
-    height: 460px;
-    margin: -230px 0 0 -230px;
-    border-radius: 9999px;
-    pointer-events: none;
-    background: radial-gradient(circle closest-side, rgb(212 175 55 / 0.26), rgb(212 175 55 / 0) 100%);
+  100% {
+    transform: scale(1.75);
     opacity: 0;
-    transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
-    transition: opacity 0.35s;
-  }
-  [data-tilt].is-hot::after {
-    opacity: 1;
   }
 }
 

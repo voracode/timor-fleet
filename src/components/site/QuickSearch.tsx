@@ -1,10 +1,11 @@
 "use client";
 
-import { Calendar, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
-import { Button, Card, Field, Input, Select, cn } from "@/components/ui";
+import { Button, Card, Field, Select, cn } from "@/components/ui";
+import { DateTimeField } from "./DateTimeField";
 import { parseDiliLocal } from "@/lib/datetime/dili";
 
 /**
@@ -51,21 +52,15 @@ export function QuickSearch({
 
   return (
     <Card className={cn("p-4 sm:p-6", floating && "border-white/70! bg-white/80! shadow-2xl shadow-navy-900/10 backdrop-blur-xl", className)}>
-      <form onSubmit={submit} className="grid gap-4 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
+      <form onSubmit={submit} className="grid gap-4 md:grid-cols-2 xl:grid-cols-[1.3fr_1.3fr_1fr_auto] xl:items-end">
         <Field label={t("startDateTime")} htmlFor={`${id}-start`}>
-          <div className="relative">
-            <Calendar className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
-            <Input id={`${id}-start`} type="datetime-local" required min={minStart} value={start} onChange={(e) => setStart(e.target.value)} className="pr-9" />
-          </div>
+          <DateTimeField id={`${id}-start`} required min={minStart} value={start} onChange={setStart} />
         </Field>
         <Field label={t("endDateTime")} htmlFor={`${id}-end`}>
-          <div className="relative">
-            <Calendar className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
-            <Input id={`${id}-end`} type="datetime-local" required min={start || minStart} value={end} onChange={(e) => setEnd(e.target.value)} className="pr-9" />
-          </div>
+          <DateTimeField id={`${id}-end`} required min={start || minStart} value={end} onChange={setEnd} />
         </Field>
         <Field label={t("serviceType")} htmlFor={`${id}-svc`}>
-          <Select id={`${id}-svc`} value={serviceType} onChange={(e) => setServiceType(e.target.value as typeof serviceType)}>
+          <Select id={`${id}-svc`} className="h-12" value={serviceType} onChange={(e) => setServiceType(e.target.value as typeof serviceType)}>
             <option value="SELF_DRIVE">{te("SELF_DRIVE")}</option>
             <option value="WITH_DRIVER">{te("WITH_DRIVER")}</option>
           </Select>

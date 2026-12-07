@@ -26,7 +26,11 @@
   "Footer": {
     "address": "Dili, Timor-Leste",
     "rights": "© {year} Timor Fleet. Direitu hotu-hotu reserva.",
-    "photoCredits": "Foto veíkulu sira mai husi kontribuidór Wikimedia Commons; autór no lisensa hatudu iha foto ida-idak."
+    "photoCredits": "Foto veíkulu sira mai husi kontribuidór Wikimedia Commons; autór no lisensa hatudu iha foto ida-idak.",
+    "follow": "Tuir ami",
+    "explore": "Esplora",
+    "contactTitle": "Kontaktu",
+    "payTitle": "Ami simu"
   },
   "Hero": {
     "title": "Aluga Kareta & Esplora Timor-Leste",
@@ -42,7 +46,12 @@
     "searchCars": "Buka Kareta",
     "invalidRange": "Oras remata tenke depois oras hahú.",
     "pickupTooSoon": "Foti kareta tenke minutu {minutes} ka liu husi agora.",
-    "timezoneNote": "Oras hotu-hotu mak oras Dili (UTC+09:00)."
+    "timezoneNote": "Oras hotu-hotu mak oras Dili (UTC+09:00).",
+    "datePlaceholder": "DD/MM/AAAA",
+    "pickDate": "Hili data",
+    "hour": "Oras",
+    "minute": "Minutu",
+    "time": "Oras (24 oras)"
   },
   "Catalog": {
     "eyebrow": "Hili Ita-nia Kareta",
@@ -653,9 +662,6 @@
     "fleetEyebrow": "Ami-nia kareta",
     "fleetTitle": "Hetan kareta ne'ebé loos ba ita-nia viajen",
     "fleetAll": "Haree kareta hotu",
-    "carouselLabel": "Kareta destakadu",
-    "carouselPrev": "Kareta molok",
-    "carouselNext": "Kareta tuir mai",
     "stepsEyebrow": "Oinsá mak hala'o",
     "stepsTitle": "Pasu tolu atu ba dalan",
     "step1Title": "Hili ita-nia data",
@@ -684,6 +690,8 @@
     "faq5Q": "Depózitu seguransa bele fila fali?",
     "faq5A": "Bele. Fila fali depois inspesaun hafoin fó fila, no kuantidade hatudu iha pájina kareta ida-idak.",
     "ctaTitle": "Ita-nia dalan Timor hein ona",
-    "ctaBody": "Hili ita-nia data no ba dalan ohin."
+    "ctaBody": "Hili ita-nia data no ba dalan ohin.",
+    "proofLead": "Folin klaru, kareta ne'ebé prontu hela, no ajuda iha ita-nia lian rasik.",
+    "faqMoreTitle": "Iha pergunta seluk?"
   }
 }

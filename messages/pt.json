@@ -26,7 +26,11 @@
   "Footer": {
     "address": "Díli, Timor-Leste",
     "rights": "© {year} Timor Fleet. Todos os direitos reservados.",
-    "photoCredits": "As fotografias dos veículos são de colaboradores da Wikimedia Commons; o autor e a licença estão indicados em cada fotografia."
+    "photoCredits": "As fotografias dos veículos são de colaboradores da Wikimedia Commons; o autor e a licença estão indicados em cada fotografia.",
+    "follow": "Siga-nos",
+    "explore": "Explorar",
+    "contactTitle": "Contacto",
+    "payTitle": "Aceitamos"
   },
   "Hero": {
     "title": "Alugue um Carro e Explore Timor-Leste",
@@ -42,7 +46,12 @@
     "searchCars": "Pesquisar Carros",
     "invalidRange": "A hora de fim deve ser posterior à hora de início.",
     "pickupTooSoon": "A recolha deve ser pelo menos {minutes} minutos a partir de agora.",
-    "timezoneNote": "Todas as horas são horas de Díli (UTC+09:00)."
+    "timezoneNote": "Todas as horas são horas de Díli (UTC+09:00).",
+    "datePlaceholder": "DD/MM/AAAA",
+    "pickDate": "Escolher data",
+    "hour": "Hora",
+    "minute": "Minuto",
+    "time": "Hora (24 horas)"
   },
   "Catalog": {
     "eyebrow": "Escolha o Seu Carro",
@@ -653,9 +662,6 @@
     "fleetEyebrow": "A frota",
     "fleetTitle": "Encontre o carro certo para a sua viagem",
     "fleetAll": "Ver todos os veículos",
-    "carouselLabel": "Veículos em destaque",
-    "carouselPrev": "Veículos anteriores",
-    "carouselNext": "Veículos seguintes",
     "stepsEyebrow": "Como funciona",
     "stepsTitle": "Três passos até à estrada",
     "step1Title": "Escolha as datas",
@@ -684,6 +690,8 @@
     "faq5Q": "A caução é reembolsável?",
     "faq5A": "Sim. É devolvida após a inspeção de devolução e o valor é mostrado na página de cada veículo.",
     "ctaTitle": "A sua estrada em Timor espera por si",
-    "ctaBody": "Escolha as datas e esteja na estrada ainda hoje."
+    "ctaBody": "Escolha as datas e esteja na estrada ainda hoje.",
+    "proofLead": "Preços claros, uma frota sempre pronta e apoio no seu próprio idioma.",
+    "faqMoreTitle": "Ainda tem dúvidas?"
   }
 }

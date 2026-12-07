@@ -56,7 +56,7 @@ export async function SiteHeader() {
             )}
           </div>
           <div className="hidden sm:block">
-            <ButtonLink href="/vehicles" variant="dark" size="md" data-magnetic="">
+            <ButtonLink href="/vehicles" variant="dark" size="md">
               {t("bookNow")}
             </ButtonLink>
           </div>

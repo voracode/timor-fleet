@@ -26,7 +26,11 @@
   "Footer": {
     "address": "Dili, Timor-Leste",
     "rights": "© {year} Timor Fleet. All rights reserved.",
-    "photoCredits": "Vehicle photos are from Wikimedia Commons contributors; the author and licence are shown with each photo."
+    "photoCredits": "Vehicle photos are from Wikimedia Commons contributors; the author and licence are shown with each photo.",
+    "follow": "Follow us",
+    "explore": "Explore",
+    "contactTitle": "Contact",
+    "payTitle": "We accept"
   },
   "Hero": {
     "title": "Rent a Car & Explore Timor-Leste",
@@ -42,7 +46,12 @@
     "searchCars": "Search Cars",
     "invalidRange": "The end time must be after the start time.",
     "pickupTooSoon": "Pick-up must be at least {minutes} minutes from now.",
-    "timezoneNote": "All times are Dili time (UTC+09:00)."
+    "timezoneNote": "All times are Dili time (UTC+09:00).",
+    "datePlaceholder": "DD/MM/YYYY",
+    "pickDate": "Choose date",
+    "hour": "Hour",
+    "minute": "Minute",
+    "time": "Time (24-hour)"
   },
   "Catalog": {
     "eyebrow": "Choose Your Ride",
@@ -653,9 +662,6 @@
     "fleetEyebrow": "The fleet",
     "fleetTitle": "Find the car that fits your journey",
     "fleetAll": "View all vehicles",
-    "carouselLabel": "Featured vehicles",
-    "carouselPrev": "Previous vehicles",
-    "carouselNext": "Next vehicles",
     "stepsEyebrow": "How it works",
     "stepsTitle": "Three steps to the road",
     "step1Title": "Choose your dates",
@@ -684,6 +690,8 @@
     "faq5Q": "Is the security deposit refundable?",
     "faq5A": "Yes. It is refunded after the return inspection, and the amount is shown on each vehicle page.",
     "ctaTitle": "Your Timor road is waiting",
-    "ctaBody": "Choose your dates and be on the road today."
+    "ctaBody": "Choose your dates and be on the road today.",
+    "proofLead": "Clear prices, a fleet that is kept ready, and help in your own language.",
+    "faqMoreTitle": "Still have a question?"
   }
 }

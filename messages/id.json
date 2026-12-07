@@ -26,7 +26,11 @@
   "Footer": {
     "address": "Dili, Timor-Leste",
     "rights": "© {year} Timor Fleet. Semua hak dilindungi.",
-    "photoCredits": "Foto kendaraan berasal dari kontributor Wikimedia Commons; pembuat foto dan lisensi dicantumkan pada setiap foto."
+    "photoCredits": "Foto kendaraan berasal dari kontributor Wikimedia Commons; pembuat foto dan lisensi dicantumkan pada setiap foto.",
+    "follow": "Ikuti kami",
+    "explore": "Jelajahi",
+    "contactTitle": "Kontak",
+    "payTitle": "Kami menerima"
   },
   "Hero": {
     "title": "Sewa Mobil & Jelajahi Timor-Leste",
@@ -42,7 +46,12 @@
     "searchCars": "Cari Mobil",
     "invalidRange": "Waktu selesai harus setelah waktu mulai.",
     "pickupTooSoon": "Pengambilan harus minimal {minutes} menit dari sekarang.",
-    "timezoneNote": "Semua waktu menggunakan waktu Dili (UTC+09:00)."
+    "timezoneNote": "Semua waktu menggunakan waktu Dili (UTC+09:00).",
+    "datePlaceholder": "HH/BB/TTTT",
+    "pickDate": "Pilih tanggal",
+    "hour": "Jam",
+    "minute": "Menit",
+    "time": "Waktu (24 jam)"
   },
   "Catalog": {
     "eyebrow": "Pilih Kendaraan Anda",
@@ -653,9 +662,6 @@
     "fleetEyebrow": "Armada",
     "fleetTitle": "Temukan mobil yang cocok untuk perjalanan Anda",
     "fleetAll": "Lihat semua kendaraan",
-    "carouselLabel": "Kendaraan pilihan",
-    "carouselPrev": "Kendaraan sebelumnya",
-    "carouselNext": "Kendaraan berikutnya",
     "stepsEyebrow": "Cara kerja",
     "stepsTitle": "Tiga langkah menuju jalan",
     "step1Title": "Pilih tanggal",
@@ -684,6 +690,8 @@
     "faq5Q": "Apakah deposit dapat dikembalikan?",
     "faq5A": "Ya. Deposit dikembalikan setelah pemeriksaan pengembalian, dan jumlahnya ditampilkan di halaman setiap kendaraan.",
     "ctaTitle": "Jalan Timor Anda menanti",
-    "ctaBody": "Pilih tanggal dan berangkat hari ini."
+    "ctaBody": "Pilih tanggal dan berangkat hari ini.",
+    "proofLead": "Harga jelas, armada yang selalu siap, dan bantuan dalam bahasa Anda.",
+    "faqMoreTitle": "Masih ada pertanyaan?"
   }
 }
