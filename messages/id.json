@@ -33,11 +33,12 @@
     "payTitle": "Kami menerima"
   },
   "Hero": {
-    "title": "Sewa Mobil & Jelajahi Timor-Leste",
     "bookYourRide": "Pesan Mobil Anda",
     "exploreFleet": "Lihat Armada",
     "eyebrow": "Dili · Timor-Leste",
-    "subtitle": "Mobil dan SUV terawat, dengan atau tanpa pengemudi. Harga jelas dalam dolar AS, pesan dalam hitungan menit."
+    "subtitle": "Mobil dan SUV terawat, dengan atau tanpa pengemudi. Harga jelas dalam dolar AS, pesan dalam hitungan menit.",
+    "titleA": "Sewa Mobil",
+    "titleB": "& Jelajahi Timor-Leste"
   },
   "Search": {
     "startDateTime": "Tanggal/Jam Mulai",
@@ -653,12 +654,6 @@
   },
   "Home": {
     "barHint": "Tanggal, mobil, selesai.",
-    "valueEyebrow": "Mengapa Timor Fleet",
-    "valueTitle": "Tenang, jelas, dan siap saat Anda butuh",
-    "valueMaintainedBody": "Diservis berkala dan diperiksa setiap serah terima, sehingga mobil yang Anda ambil sesuai dengan yang kami janjikan.",
-    "valueRatesBody": "Semua harga dalam dolar AS. Tarif harian, deposit, dan tarif kelebihan jam ditampilkan sebelum Anda membayar.",
-    "valueBookingBody": "Pilih tanggal, unggah identitas sekali saja, lalu bayar dengan kartu, transfer bank, atau tunai.",
-    "valueSupportBody": "Tim kami di Dili siap dihubungi kapan pun Anda butuh bantuan di jalan.",
     "fleetEyebrow": "Armada",
     "fleetTitle": "Temukan mobil yang cocok untuk perjalanan Anda",
     "fleetAll": "Lihat semua kendaraan",
@@ -670,13 +665,6 @@
     "step2Body": "Unggah identitas sekali saja. Kami menahan mobil Anda selama {minutes} menit sementara Anda membayar dengan kartu, transfer bank, atau tunai.",
     "step3Title": "Ambil dan berangkat",
     "step3Body": "Ambil mobil Anda, atau biarkan pengemudi yang membawa. Lalu nikmati perjalanan.",
-    "proofEyebrow": "Perlu diketahui",
-    "proofTitle": "Yang bisa Anda andalkan",
-    "statVehicles": "kendaraan di armada",
-    "statTypes": "jenis kendaraan",
-    "statLanguages": "bahasa",
-    "statPayments": "cara bayar",
-    "reviewsTitle": "Kata para pelancong kami",
     "faqEyebrow": "Pertanyaan",
     "faqTitle": "Dijawab sebelum Anda bertanya",
     "faq1Q": "Apa yang saya perlukan untuk menyewa mobil?",
@@ -689,9 +677,14 @@
     "faq4A": "Bisa. Pembatalan gratis hingga {hours} jam sebelum pengambilan.",
     "faq5Q": "Apakah deposit dapat dikembalikan?",
     "faq5A": "Ya. Deposit dikembalikan setelah pemeriksaan pengembalian, dan jumlahnya ditampilkan di halaman setiap kendaraan.",
-    "ctaTitle": "Jalan Timor Anda menanti",
-    "ctaBody": "Pilih tanggal dan berangkat hari ini.",
-    "proofLead": "Harga jelas, armada yang selalu siap, dan bantuan dalam bahasa Anda.",
-    "faqMoreTitle": "Masih ada pertanyaan?"
+    "faqMoreTitle": "Masih ada pertanyaan?",
+    "featFreeCancel": "Pembatalan Gratis",
+    "rideLead": "Dari mobil kota hingga SUV, van, dan pikap, ada kendaraan untuk setiap perjalanan dan anggaran.",
+    "rideCta": "Jelajahi Semua Kendaraan",
+    "dealsTitle": "Rencana bisa berubah. Pesanan Anda juga.",
+    "dealsBody": "Batalkan gratis hingga {hours} jam sebelum pengambilan, dan lihat setiap harga dalam dolar AS sebelum membayar.",
+    "dealsCta": "Lihat promo kami",
+    "dealsStamp": "Pembatalan gratis",
+    "whyTitle": "Mengapa memilih Timor Fleet?"
   }
 }

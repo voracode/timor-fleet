@@ -33,11 +33,12 @@
     "payTitle": "We accept"
   },
   "Hero": {
-    "title": "Rent a Car & Explore Timor-Leste",
     "bookYourRide": "Book Your Ride",
     "exploreFleet": "Explore Fleet",
     "eyebrow": "Dili · Timor-Leste",
-    "subtitle": "Well-kept cars and SUVs, with or without a driver. Clear prices in US dollars, booked in minutes."
+    "subtitle": "Well-kept cars and SUVs, with or without a driver. Clear prices in US dollars, booked in minutes.",
+    "titleA": "Rent a Car",
+    "titleB": "& Explore Timor-Leste"
   },
   "Search": {
     "startDateTime": "Start Date/Time",
@@ -653,12 +654,6 @@
   },
   "Home": {
     "barHint": "Dates, car, done.",
-    "valueEyebrow": "Why Timor Fleet",
-    "valueTitle": "Calm, clear and ready when you are",
-    "valueMaintainedBody": "Serviced on schedule and inspected at every handover, so the car you collect is the car you were promised.",
-    "valueRatesBody": "Every price is in US dollars. The daily rate, deposit and overtime rate are shown before you pay.",
-    "valueBookingBody": "Choose your dates, upload your ID once, then pay by card, bank transfer or cash.",
-    "valueSupportBody": "Our team in Dili is a call away whenever you need help on the road.",
     "fleetEyebrow": "The fleet",
     "fleetTitle": "Find the car that fits your journey",
     "fleetAll": "View all vehicles",
@@ -670,13 +665,6 @@
     "step2Body": "Upload your ID once. We hold your car for {minutes} minutes while you pay by card, bank transfer or cash.",
     "step3Title": "Collect and go",
     "step3Body": "Pick up your car, or let your driver take the wheel. Then simply enjoy the road.",
-    "proofEyebrow": "Good to know",
-    "proofTitle": "What you can count on",
-    "statVehicles": "vehicles in the fleet",
-    "statTypes": "vehicle types",
-    "statLanguages": "languages",
-    "statPayments": "ways to pay",
-    "reviewsTitle": "Words from our travellers",
     "faqEyebrow": "Questions",
     "faqTitle": "Answered before you ask",
     "faq1Q": "What do I need to rent a car?",
@@ -689,9 +677,14 @@
     "faq4A": "Yes. Cancellation is free up to {hours} hours before pick-up.",
     "faq5Q": "Is the security deposit refundable?",
     "faq5A": "Yes. It is refunded after the return inspection, and the amount is shown on each vehicle page.",
-    "ctaTitle": "Your Timor road is waiting",
-    "ctaBody": "Choose your dates and be on the road today.",
-    "proofLead": "Clear prices, a fleet that is kept ready, and help in your own language.",
-    "faqMoreTitle": "Still have a question?"
+    "faqMoreTitle": "Still have a question?",
+    "featFreeCancel": "Free Cancellation",
+    "rideLead": "From city cars to SUVs, vans and pickups, there is a ride for every journey and every budget.",
+    "rideCta": "Explore All Vehicles",
+    "dealsTitle": "Plans change. Your booking can too.",
+    "dealsBody": "Cancel for free up to {hours} hours before pick-up, and see every price in US dollars before you pay.",
+    "dealsCta": "See our deals",
+    "dealsStamp": "Free cancellation",
+    "whyTitle": "Why choose Timor Fleet?"
   }
 }

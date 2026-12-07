@@ -1,8 +1,9 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { LoginPanel, safeNext } from "@/components/site/LoginPanel";
+import { LoginPanel } from "@/components/site/LoginPanel";
 import { Container } from "@/components/ui";
 import { redirect } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
+import { safeNext } from "@/lib/safe-next";
 import { getCurrentUser } from "@/server/auth/current-user";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {

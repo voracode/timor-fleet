@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -5,6 +6,7 @@ import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { ButtonLink, Container } from "@/components/ui";
 import { getCurrentUser } from "@/server/auth/current-user";
 import { MobileMenu } from "./MobileMenu";
+import { NavLinks } from "./NavLinks";
 import { SignOutButton } from "./SignOutButton";
 
 // The logo is the "Home" link, so the bar itself stays short: four destinations and one action.
@@ -29,11 +31,7 @@ export async function SiteHeader() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-9 xl:flex">
-          {NAV.map(([href, key]) => (
-            <Link key={href} href={href} className="nav-link py-2">
-              {t(key)}
-            </Link>
-          ))}
+          <NavLinks items={[{ href: "/", label: t("home") }, ...NAV.map(([href, key]) => ({ href, label: t(key) }))]} />
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-4">
@@ -41,7 +39,7 @@ export async function SiteHeader() {
             <LocaleSwitcher />
           </div>
           {/* Wrapped in a plain `hidden` div: a `hidden` class on the link itself loses to its own `inline-flex`. */}
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             {user ? (
               <>
                 <Link href={backOffice ?? "/account"} className="nav-link px-2 py-2">
@@ -58,6 +56,7 @@ export async function SiteHeader() {
           <div className="hidden sm:block">
             <ButtonLink href="/vehicles" variant="dark" size="md">
               {t("bookNow")}
+              <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
           </div>
 

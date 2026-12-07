@@ -33,11 +33,12 @@
     "payTitle": "Ami simu"
   },
   "Hero": {
-    "title": "Aluga Kareta & Esplora Timor-Leste",
     "bookYourRide": "Rezerva Ita-nia Kareta",
     "exploreFleet": "Haree Kareta Sira",
     "eyebrow": "Díli · Timor-Leste",
-    "subtitle": "Kareta no SUV ne'ebé di'ak, ho ka la ho drivér. Folin klaru iha dolar amerikanu, rezerva iha minutu uitoan."
+    "subtitle": "Kareta no SUV ne'ebé di'ak, ho ka la ho drivér. Folin klaru iha dolar amerikanu, rezerva iha minutu uitoan.",
+    "titleA": "Aluga Kareta",
+    "titleB": "& Esplora Timor-Leste"
   },
   "Search": {
     "startDateTime": "Data/Oras Hahú",
@@ -653,12 +654,6 @@
   },
   "Home": {
     "barHint": "Data, kareta, remata.",
-    "valueEyebrow": "Tanbasá Timor Fleet",
-    "valueTitle": "Kalma, klaru no prontu bainhira ita presiza",
-    "valueMaintainedBody": "Halo servisu tuir tempu no verifika kada dala entrega, nune'e kareta ne'ebé ita foti mak kareta ne'ebé ami promete.",
-    "valueRatesBody": "Folin hotu iha dolar amerikanu. Folin loron-loron, depózitu no folin tempu extra hatudu molok ita selu.",
-    "valueBookingBody": "Hili ita-nia data, upload ita-nia ID dala ida de'it, depois selu ho kartaun, transferénsia banku ka osan kontante.",
-    "valueSupportBody": "Ami-nia ekipa iha Díli prontu atu ajuda bainhira ita presiza iha dalan.",
     "fleetEyebrow": "Ami-nia kareta",
     "fleetTitle": "Hetan kareta ne'ebé loos ba ita-nia viajen",
     "fleetAll": "Haree kareta hotu",
@@ -670,13 +665,6 @@
     "step2Body": "Upload ita-nia ID dala ida de'it. Ami rai ita-nia kareta ba minutu {minutes} durante ita selu ho kartaun, transferénsia banku ka osan kontante.",
     "step3Title": "Foti no ba",
     "step3Body": "Foti ita-nia kareta, ka husik drivér mak lori. Depois de'it gosta dalan.",
-    "proofEyebrow": "Di'ak atu hatene",
-    "proofTitle": "Saida mak ita bele fiar",
-    "statVehicles": "kareta iha ami-nia frota",
-    "statTypes": "tipu kareta",
-    "statLanguages": "lian",
-    "statPayments": "dalan atu selu",
-    "reviewsTitle": "Liafuan husi ami-nia viajante",
     "faqEyebrow": "Pergunta",
     "faqTitle": "Resposta molok ita husu",
     "faq1Q": "Saida mak presiza atu aluga kareta?",
@@ -689,9 +677,14 @@
     "faq4A": "Bele. Kansela livre to'o oras {hours} molok foti kareta.",
     "faq5Q": "Depózitu seguransa bele fila fali?",
     "faq5A": "Bele. Fila fali depois inspesaun hafoin fó fila, no kuantidade hatudu iha pájina kareta ida-idak.",
-    "ctaTitle": "Ita-nia dalan Timor hein ona",
-    "ctaBody": "Hili ita-nia data no ba dalan ohin.",
-    "proofLead": "Folin klaru, kareta ne'ebé prontu hela, no ajuda iha ita-nia lian rasik.",
-    "faqMoreTitle": "Iha pergunta seluk?"
+    "faqMoreTitle": "Iha pergunta seluk?",
+    "featFreeCancel": "Kansela Livre",
+    "rideLead": "Husi kareta sidade to'o SUV, van no pickup, iha kareta ba viajen no orsamentu hotu-hotu.",
+    "rideCta": "Esplora Kareta Hotu",
+    "dealsTitle": "Planu bele muda. Ita-nia rezerva mós bele.",
+    "dealsBody": "Kansela livre to'o oras {hours} molok foti kareta, no haree folin hotu iha dolar amerikanu molok selu.",
+    "dealsCta": "Haree ami-nia oferta",
+    "dealsStamp": "Kansela livre",
+    "whyTitle": "Tanbasá hili Timor Fleet?"
   }
 }

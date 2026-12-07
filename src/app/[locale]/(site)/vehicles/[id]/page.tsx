@@ -72,7 +72,7 @@ export default async function VehicleDetailPage({ params, searchParams }: Props)
   ];
 
   return (
-    <Container className="py-8">
+    <Container className="py-8 pb-28 lg:pb-8">
       <Link href="/vehicles" className="text-sm font-semibold text-muted hover:text-navy-900">
         ← {t("Vehicle.back")}
       </Link>
@@ -95,10 +95,13 @@ export default async function VehicleDetailPage({ params, searchParams }: Props)
                 <VehiclePhoto sizes="100vw" fallbackAlt={vehicleName(vehicle.brand, vehicle.model)} />
               </div>
             )}
-            {images.map((img, i) => (
-              <figure key={img.key} className={cn(i === 0 && "sm:col-span-2")}>
-                <div className={cn("relative overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-black/5", i === 0 ? "aspect-[16/9]" : "aspect-[16/10]")}>
-                  <VehiclePhoto image={img} priority={i === 0} sizes={i === 0 ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 29vw, 50vw"} fallbackAlt={vehicleName(vehicle.brand, vehicle.model)} />
+            {images.map((img, i) => {
+              // The first photo is large; a lone last thumbnail also spans the row so the grid never has a hole.
+              const wide = i === 0 || (i === images.length - 1 && (images.length - 1) % 2 === 1);
+              return (
+              <figure key={img.key} className={cn(wide && "sm:col-span-2")}>
+                <div className={cn("relative overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-black/5", wide ? "aspect-[16/9]" : "aspect-[16/10]")}>
+                  <VehiclePhoto image={img} priority={i === 0} sizes={wide ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1024px) 29vw, 50vw"} fallbackAlt={vehicleName(vehicle.brand, vehicle.model)} />
                 </div>
                 <figcaption className="mt-1.5 text-xs text-slate-500">
                   <a href={img.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
@@ -107,7 +110,8 @@ export default async function VehicleDetailPage({ params, searchParams }: Props)
                   {img.changes && <span> · {t("Vehicle.photoChanges", { changes: img.changes })}</span>}
                 </figcaption>
               </figure>
-            ))}
+              );
+            })}
           </div>
 
           {description && (
@@ -210,6 +214,21 @@ export default async function VehicleDetailPage({ params, searchParams }: Props)
           </Card>
         </aside>
       </div>
+
+      {/* Phones and tablets: the price and the booking button stay in reach while reading the details. */}
+      {quote && available && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-navy-900/10 bg-ivory/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden print:hidden">
+          <div className="mx-auto flex max-w-xl items-center justify-between gap-4">
+            <p className="leading-tight">
+              <span className="block text-xs text-muted">{t("Vehicle.rentalTotal")}</span>
+              <span className="font-display text-2xl font-semibold text-crimson-700">{formatUSD(quote.totalAmount)}</span>
+            </p>
+            <ButtonLink href={{ pathname: "/checkout", query: checkoutQuery }} size="md" className="shrink-0">
+              {t("Vehicle.bookThis")}
+            </ButtonLink>
+          </div>
+        </div>
+      )}
     </Container>
   );
 }

@@ -1,15 +1,15 @@
-import { ArrowUpRight, CalendarCheck, CalendarDays, CalendarX, Car, Coins, CreditCard, Headset, IdCard, KeyRound, Languages, LayoutGrid, MessageCircleQuestion, Plus, Settings2, ShieldCheck, UserRound, Users, Wallet, Wrench } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CalendarCheck, CalendarDays, CalendarX, Coins, CreditCard, Headset, IdCard, KeyRound, MessageCircleQuestion, Plus, Settings2, ShieldCheck, UserRound, Users, Wallet, Wrench } from "lucide-react";
 import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { MobileBookBar } from "@/components/site/MobileBookBar";
 import { Reveal } from "@/components/site/motion/Reveal";
+import { Ridges } from "@/components/site/motion/Ridges";
 import { Topography } from "@/components/site/motion/Topography";
 import { QuickSearch } from "@/components/site/QuickSearch";
 import { VehiclePhoto } from "@/components/site/VehiclePhoto";
 import { ButtonLink, Container } from "@/components/ui";
-import { REVIEWS } from "@/content/reviews";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { defaultRentalRange, minPickupInput } from "@/lib/datetime/defaults";
@@ -33,6 +33,14 @@ function Eyebrow({ children }: { children: string }) {
   );
 }
 
+/** Desktop column spans so the category cards form a tidy 3 + 2 (or 2 + 2, …) composition. */
+function categorySpan(index: number, total: number): string {
+  if (total === 5) return index < 3 ? "lg:col-span-2" : "lg:col-span-3";
+  if (total === 4 || total === 2) return "lg:col-span-3";
+  if (total === 1) return "lg:col-span-6";
+  return "lg:col-span-2";
+}
+
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -46,79 +54,112 @@ export default async function HomePage({ params }: Props) {
     select: { id: true, brand: true, model: true, category: true, basePricePerDay: true, imagesJson: true, seatCapacity: true, transmission: true },
   });
 
-  const categories = CATEGORY_ORDER.filter((c) => vehicles.some((v) => v.category === c));
   const withImage = vehicles.map((v) => ({ ...v, image: parseImages(v.imagesJson)[0] }));
   const showcase = [...withImage.filter((v) => v.image), ...withImage.filter((v) => !v.image)].slice(0, SHOWCASE_LIMIT);
+  // One card per category: its cheapest vehicle gives the "from" price, any vehicle with a photo gives the picture.
+  const categories = CATEGORY_ORDER.flatMap((category) => {
+    const inCat = withImage.filter((v) => v.category === category);
+    if (inCat.length === 0) return [];
+    const photo = inCat.find((v) => v.image) ?? inCat[0]!;
+    return [{ category, from: inCat[0]!.basePricePerDay.toString(), image: photo.image }];
+  });
 
   const range = defaultRentalRange();
-  const [IconMaintained, IconRates, IconBooking, IconSupport] = [Wrench, Coins, CalendarCheck, Headset];
-  const values = [
-    { icon: Wrench, title: t("Trust.wellMaintained"), body: t("Home.valueMaintainedBody") },
-    { icon: Coins, title: t("Trust.affordableRates"), body: t("Home.valueRatesBody") },
-    { icon: CalendarCheck, title: t("Trust.easyBooking"), body: t("Home.valueBookingBody") },
-    { icon: Headset, title: t("Trust.support"), body: t("Home.valueSupportBody") },
+  const cancelHours = RENTAL_POLICY.freeCancellationHoursBeforePickup;
+  // Hero strip + closing band: only things the system really does.
+  const strip = [
+    { icon: Headset, label: t("Trust.support") },
+    { icon: CalendarX, label: t("Home.featFreeCancel") },
+    { icon: Coins, label: t("Trust.affordableRates") },
+    { icon: Wrench, label: t("Trust.wellMaintained") },
+  ];
+  const why = [
+    { icon: Wrench, label: t("Trust.wellMaintained") },
+    { icon: Coins, label: t("Trust.affordableRates") },
+    { icon: CalendarCheck, label: t("Trust.easyBooking") },
+    { icon: Headset, label: t("Trust.support") },
   ];
   const steps = [
     { icon: CalendarDays, title: t("Home.step1Title"), body: t("Home.step1Body") },
     { icon: CreditCard, title: t("Home.step2Title"), body: t("Home.step2Body", { minutes: config.holdMinutes }) },
     { icon: KeyRound, title: t("Home.step3Title"), body: t("Home.step3Body") },
   ];
-  // Only facts the system actually knows — no invented ratings or customer counts.
-  const stats = [
-    { icon: Car, value: vehicles.length, label: t("Home.statVehicles") },
-    { icon: LayoutGrid, value: categories.length, label: t("Home.statTypes") },
-    { icon: Languages, value: routing.locales.length, label: t("Home.statLanguages") },
-    { icon: Wallet, value: 3, label: t("Home.statPayments") },
-  ];
   const faqIcons = [IdCard, Wallet, UserRound, CalendarX, ShieldCheck];
   const faqs = [1, 2, 3, 4, 5].map((n) => ({
     icon: faqIcons[n - 1]!,
     q: t(`Home.faq${n}Q` as "Home.faq1Q"),
-    a: n === 4 ? t("Home.faq4A", { hours: RENTAL_POLICY.freeCancellationHoursBeforePickup }) : t(`Home.faq${n}A` as "Home.faq1A"),
+    a: n === 4 ? t("Home.faq4A", { hours: cancelHours }) : t(`Home.faq${n}A` as "Home.faq1A"),
   }));
 
   return (
     <>
       <MobileBookBar targetId="hero-search" label={t("Nav.bookNow")} hint={t("Home.barHint")} />
 
-      {/* ───────────── 1 · Hero: three parallax layers (contours → car → copy) ───────────── */}
-      <section className="relative isolate overflow-clip">
+      {/* ───────────── 1 · Hero: ridges, glow and contours as parallax layers, the car, copy and a feature strip ───────────── */}
+      <section className="relative isolate overflow-clip bg-gradient-to-b from-gold-500/[0.12] via-ivory to-ivory">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div data-parallax="-0.08" className="absolute -right-40 -top-32 w-[960px] max-w-none text-navy-900/[0.07]">
+          <div data-parallax="0.12" className="absolute right-[4%] top-[6%] size-[520px] rounded-full bg-gold-500/25 blur-3xl" />
+          <div data-parallax="-0.08" className="absolute -right-40 -top-32 w-[960px] max-w-none text-navy-900/[0.06]">
             <Topography />
           </div>
-          <div data-parallax="0.12" className="absolute right-[6%] top-[14%] size-[460px] rounded-full bg-gold-500/15 blur-3xl" />
+          <div data-parallax="0.03" className="absolute inset-x-0 bottom-0 h-[46%] text-navy-900/[0.07]">
+            <Ridges layer={1} className="size-full" />
+          </div>
+          <div data-parallax="0.06" className="absolute inset-x-0 bottom-0 h-[38%] text-navy-900/[0.11]">
+            <Ridges layer={2} className="size-full" />
+          </div>
+          <div data-parallax="0.1" className="absolute inset-x-0 bottom-0 h-[28%] text-navy-900/[0.16]">
+            <Ridges layer={3} className="size-full" />
+          </div>
         </div>
 
-        <Container className="grid items-center gap-8 pb-40 pt-10 md:grid-cols-[1fr_1.05fr] md:gap-4 md:pb-48 md:pt-20">
-          <Reveal>
-            <div data-parallax="0.04">
-              <Eyebrow>{t("Hero.eyebrow")}</Eyebrow>
-              <h1 className="display mt-6 text-balance text-[clamp(2.5rem,5.6vw,4.75rem)] text-navy-900">{t("Hero.title")}</h1>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{t("Hero.subtitle")}</p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <ButtonLink href="/vehicles" size="lg">
-                  {t("Hero.bookYourRide")}
-                </ButtonLink>
-                <ButtonLink href="/vehicles" variant="outline" size="lg">
-                  {t("Hero.exploreFleet")}
-                </ButtonLink>
+        <Container className="pt-10 md:pt-16">
+          <div className="grid items-center gap-8 md:grid-cols-[1fr_1.05fr] md:gap-4">
+            <Reveal>
+              <div data-parallax="0.04">
+                <Eyebrow>{t("Hero.eyebrow")}</Eyebrow>
+                <h1 className="display mt-6 text-[clamp(2.75rem,6vw,5rem)] text-navy-900">
+                  {t("Hero.titleA")}
+                  <span className="block text-balance text-crimson-600">{t("Hero.titleB")}</span>
+                </h1>
+                <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{t("Hero.subtitle")}</p>
+                <div className="mt-9 flex flex-wrap gap-3">
+                  <ButtonLink href="/vehicles" size="lg">
+                    {t("Hero.bookYourRide")}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </ButtonLink>
+                  <ButtonLink href="/vehicles" variant="outline" size="lg">
+                    {t("Hero.exploreFleet")}
+                  </ButtonLink>
+                </div>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
 
-          <Reveal delay={2} className="mt-6 md:mt-0">
-            <div data-parallax="0.14" className="relative mx-auto aspect-[1096/640] w-full max-w-xl md:max-w-none">
-              {/* Soft ground shadow so the cut-out sits on the page instead of floating. */}
-              <div aria-hidden className="absolute inset-x-[10%] bottom-[7%] h-8 rounded-full bg-navy-900/30 blur-2xl" />
-              <Image src="/brand/hero-pajero-sport-2.webp" alt="Mitsubishi Pajero Sport" fill priority sizes="(min-width: 768px) 52vw, 100vw" className="relative object-contain" />
-            </div>
+            <Reveal delay={2} className="mt-6 md:mt-0">
+              <div data-parallax="0.14" className="relative mx-auto aspect-[1096/640] w-full max-w-xl md:max-w-none">
+                {/* Soft ground shadow so the cut-out sits on the road instead of floating. */}
+                <div aria-hidden className="absolute inset-x-[10%] bottom-[7%] h-8 rounded-full bg-navy-900/30 blur-2xl" />
+                <Image src="/brand/hero-pajero-sport-2.webp" alt="Mitsubishi Pajero Sport" fill priority sizes="(min-width: 768px) 52vw, 100vw" className="relative object-contain" />
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal className="mt-10 pb-24 md:mt-12">
+            {/* Just icons and text: no bar or card behind them. */}
+            <ul className="grid grid-cols-2 gap-y-6 py-5 md:grid-cols-4 md:divide-x md:divide-navy-900/15">
+              {strip.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-3 px-5">
+                  <Icon className="size-8 shrink-0 text-gold-700" strokeWidth={1.5} aria-hidden />
+                  <span className="text-sm font-semibold leading-snug text-navy-900">{label}</span>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </Container>
       </section>
 
-      {/* Glass search card overlapping the hero's lower edge */}
-      <Container className="relative z-10 -mt-24 md:-mt-28">
+      {/* Quick search */}
+      <Container className="relative z-10 -mt-16">
         <Reveal>
           <div id="hero-search">
             <QuickSearch floating defaults={{ ...range, serviceType: "SELF_DRIVE" }} minStart={minPickupInput()} leadMinutes={RENTAL_POLICY.minLeadMinutes} />
@@ -126,86 +167,41 @@ export default async function HomePage({ params }: Props) {
         </Reveal>
       </Container>
 
-      {/* ───────────── 2 · Value proposition: a bento grid — one dark hero card, then lighter cards of different sizes ───────────── */}
-      <Container className="mt-28 md:mt-40">
-        <Reveal className="max-w-2xl">
-          <Eyebrow>{t("Home.valueEyebrow")}</Eyebrow>
-          <h2 className="display mt-5 text-balance text-4xl text-navy-900 sm:text-5xl md:text-6xl">{t("Home.valueTitle")}</h2>
-        </Reveal>
-
-        <ul className="mt-14 grid gap-5 lg:grid-cols-3">
-          {/* A · well maintained (wide, dark, with the car) */}
-          <Reveal as="li" className="lg:col-span-2">
-            <div className="group relative flex h-full min-h-[24rem] flex-col overflow-clip rounded-3xl bg-navy-900 p-8 text-white sm:p-10 lg:block">
-              <div aria-hidden className="pointer-events-none absolute inset-0">
-                <div className="absolute -left-24 -top-24 w-[640px] max-w-none text-white/[0.07]">
-                  <Topography />
-                </div>
-                <div className="absolute -bottom-24 right-0 size-[360px] rounded-full bg-gold-500/20 blur-3xl" />
-              </div>
-              {/* Close-up, vertically centred on the right; a dark fade on the left keeps the text readable. */}
-              <div className="relative order-2 mt-8 lg:absolute lg:-right-16 lg:top-1/2 lg:mt-0 lg:w-[86%] lg:-translate-y-1/2">
-                <div data-parallax="0.04" className="relative aspect-[1186/652] w-full">
-                  <div aria-hidden className="absolute inset-x-[10%] bottom-[8%] h-6 rounded-full bg-black/50 blur-xl" />
-                  <Image src="/brand/feature-hilux.webp" alt="" fill sizes="(min-width: 1024px) 58vw, 130vw" className="relative object-contain opacity-85 lg:opacity-70" />
-                </div>
-              </div>
-              <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-[5] hidden w-[50%] bg-gradient-to-r from-navy-900 via-navy-900/80 to-transparent lg:block" />
-              <div className="relative z-10 max-w-[17rem] lg:max-w-[15.5rem]">
-                <span className="flex size-12 items-center justify-center rounded-full border border-gold-500/40 bg-gold-500/10 text-gold-500">
-                  <IconMaintained className="size-5" aria-hidden />
-                </span>
-                <h3 className="mt-8 font-display text-3xl leading-tight">{values[0]!.title}</h3>
-                <p className="mt-4 leading-relaxed text-slate-300">{values[0]!.body}</p>
-              </div>
-            </div>
+      {/* ───────────── 2 · Choose your ride: text on the left, one card per vehicle type on the right ───────────── */}
+      <Container className="mt-24 md:mt-32">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_2fr] lg:gap-14">
+          <Reveal>
+            <Eyebrow>{t("Catalog.eyebrow")}</Eyebrow>
+            <h2 className="display mt-5 text-balance text-4xl text-navy-900 sm:text-5xl">{t("Catalog.title")}</h2>
+            <p className="mt-6 max-w-sm text-lg leading-relaxed text-muted">{t("Home.rideLead")}</p>
+            <ButtonLink href="/vehicles" variant="outline" size="lg" className="mt-8">
+              {t("Home.rideCta")}
+              <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
           </Reveal>
 
-          {/* B · affordable rates */}
-          <Reveal as="li" delay={1}>
-            <div className="group relative flex h-full min-h-[24rem] flex-col justify-end overflow-clip rounded-3xl border border-navy-900/10 bg-white p-8 sm:p-10">
-              <span
-                aria-hidden
-                className="display pointer-events-none absolute -right-2 -top-6 select-none text-[11rem] leading-none text-transparent [-webkit-text-stroke:1px_rgba(212,175,55,0.55)]"
-              >
-                $
-              </span>
-              <span className="absolute left-8 top-8 flex size-12 items-center justify-center rounded-full border border-gold-500/50 bg-gold-500/10 text-gold-700 sm:left-10 sm:top-10">
-                <IconRates className="size-5" aria-hidden />
-              </span>
-              <h3 className="font-display text-2xl text-navy-900">{values[1]!.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{values[1]!.body}</p>
-            </div>
-          </Reveal>
-
-          {/* C · easy booking */}
-          <Reveal as="li" delay={1}>
-            <div className="group flex h-full flex-col rounded-3xl border border-navy-900/10 bg-white p-8 sm:p-10">
-              <span className="flex size-12 items-center justify-center rounded-full border border-gold-500/50 bg-gold-500/10 text-gold-700 transition-colors group-hover:bg-gold-500 group-hover:text-navy-900">
-                <IconBooking className="size-5" aria-hidden />
-              </span>
-              <h3 className="mt-8 font-display text-2xl text-navy-900">{values[2]!.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted">{values[2]!.body}</p>
-            </div>
-          </Reveal>
-
-          {/* D · support (wide, warm tint, with a contact action) */}
-          <Reveal as="li" delay={2} className="lg:col-span-2">
-            <div className="group relative flex h-full flex-col justify-between gap-8 overflow-clip rounded-3xl border border-gold-500/30 bg-gradient-to-br from-gold-500/15 via-gold-500/5 to-transparent p-8 sm:flex-row sm:items-center sm:p-10">
-              <div className="max-w-md">
-                <span className="flex size-12 items-center justify-center rounded-full bg-navy-900 text-gold-500">
-                  <IconSupport className="size-5" aria-hidden />
-                </span>
-                <h3 className="mt-8 font-display text-2xl text-navy-900">{values[3]!.title}</h3>
-                <p className="mt-3 leading-relaxed text-slate-700">{values[3]!.body}</p>
-              </div>
-              <ButtonLink href="/contact" variant="dark" size="lg" className="shrink-0 self-start sm:self-center">
-                {t("Nav.contact")}
-                <ArrowUpRight className="size-4" aria-hidden />
-              </ButtonLink>
-            </div>
-          </Reveal>
-        </ul>
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {categories.map(({ category, from, image }, i) => (
+              <Reveal as="li" key={category} delay={i % 3} className={`${categorySpan(i, categories.length)} ${categories.length % 2 === 1 && i === categories.length - 1 ? "max-sm:col-span-2" : ""}`}>
+                <Link
+                  href={{ pathname: "/vehicles", query: { category } }}
+                  className="group flex h-full flex-col overflow-clip rounded-3xl border border-navy-900/10 bg-white transition-colors hover:border-navy-900/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
+                >
+                  <div className="relative aspect-[16/10] bg-slate-100">
+                    <VehiclePhoto image={image} sizes="(min-width: 1024px) 26vw, (min-width: 640px) 30vw, 50vw" fallbackAlt={t(`Enums.vehicleCategory.${category}.name`)} />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-xl text-navy-900">{t(`Enums.vehicleCategory.${category}.name`)}</h3>
+                    <p className="mt-1.5 flex-1 text-sm leading-snug text-muted">{t(`Enums.vehicleCategory.${category}.description`)}</p>
+                    <p className="mt-4 text-sm text-muted">
+                      {t("Catalog.from")} <span className="font-display text-lg font-semibold text-crimson-700">{formatUSD(from)}</span>/{t("Units.perDay")}
+                    </p>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </Container>
 
       {/* ───────────── 3 · Fleet showcase ───────────── */}
@@ -221,7 +217,7 @@ export default async function HomePage({ params }: Props) {
           </Reveal>
 
           <Reveal delay={1} className="mt-8 flex flex-wrap gap-2">
-            {categories.map((category) => (
+            {categories.map(({ category }) => (
               <Link
                 key={category}
                 href={{ pathname: "/vehicles", query: { category } }}
@@ -282,6 +278,39 @@ export default async function HomePage({ params }: Props) {
         </Container>
       </section>
 
+      {/* ───────────── 4 · Special deals: a real policy (free cancellation), not an invented promo code ───────────── */}
+      <Container className="mt-24 md:mt-32">
+        <Reveal>
+          <div className="relative isolate overflow-clip rounded-[2rem] border border-gold-500/30 bg-gradient-to-br from-gold-500/20 via-gold-500/[0.08] to-white px-8 py-14 sm:px-14 md:py-16">
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[60%] text-navy-900/[0.07]">
+              <Ridges layer={2} className="size-full" />
+            </div>
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[40%] text-navy-900/[0.1]">
+              <Ridges layer={3} className="size-full" />
+            </div>
+            <div className="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
+              <div>
+                <Eyebrow>{t("Nav.deals")}</Eyebrow>
+                <h2 className="display mt-5 max-w-xl text-balance text-4xl text-navy-900 sm:text-5xl">{t("Home.dealsTitle")}</h2>
+                <p className="mt-5 max-w-md text-lg leading-relaxed text-slate-700">{t("Home.dealsBody", { hours: cancelHours })}</p>
+                <ButtonLink href="/deals" size="lg" className="mt-8">
+                  {t("Home.dealsCta")}
+                  <ArrowRight className="size-4" aria-hidden />
+                </ButtonLink>
+              </div>
+              {/* Static "stamp"; it is rotated for character and never moves. */}
+              <div className="mx-auto -rotate-3 rounded-2xl border-2 border-dashed border-navy-900/50 bg-navy-900 px-10 py-9 text-center text-white shadow-xl shadow-navy-900/20">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-500">{t("Home.dealsStamp")}</p>
+                <p className="display mt-3 text-7xl text-white">
+                  {cancelHours}
+                  <span className="ml-1 text-4xl text-gold-500">h</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </Container>
+
       {/* ───────────── 4 · How it works: a dark band for rhythm; glass cards, outlined numerals, a line that draws on scroll ───────────── */}
       <section className="relative isolate mt-28 overflow-clip bg-navy-900 py-24 text-white md:mt-40 md:py-32" aria-labelledby="steps-title">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -329,57 +358,6 @@ export default async function HomePage({ params }: Props) {
           </div>
         </Container>
       </section>
-
-      {/* ───────────── 5 · Social proof: real facts, and real reviews only when there are some ───────────── */}
-      <Container className="mt-28 md:mt-40">
-        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-          <Reveal>
-            <Eyebrow>{t("Home.proofEyebrow")}</Eyebrow>
-            <h2 className="display mt-5 text-4xl text-navy-900 sm:text-5xl">{t("Home.proofTitle")}</h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{t("Home.proofLead")}</p>
-            <ButtonLink href="/vehicles" variant="outline" size="lg" className="mt-9">
-              {t("Home.fleetAll")}
-              <ArrowUpRight className="size-4" aria-hidden />
-            </ButtonLink>
-          </Reveal>
-
-          {/* Staggered tiles: every second one sits lower, so the block reads as a composition, not a table. */}
-          <dl className="grid grid-cols-2 gap-4 pb-8 sm:gap-5">
-            {stats.map((s, i) => (
-              <Reveal key={s.label} delay={i} className="even:relative even:top-8">
-                <div className="group flex h-full flex-col-reverse rounded-3xl border border-navy-900/10 bg-white p-6 sm:p-8">
-                  <dt className="mt-1 text-sm text-muted">{s.label}</dt>
-                  <dd className="flex items-end justify-between">
-                    <span className="display text-6xl text-navy-900 sm:text-7xl">{s.value}</span>
-                    <span className="mb-2 flex size-11 items-center justify-center rounded-full border border-gold-500/50 bg-gold-500/10 text-gold-700 transition-colors group-hover:bg-gold-500 group-hover:text-navy-900">
-                      <s.icon className="size-5" aria-hidden />
-                    </span>
-                  </dd>
-                </div>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
-
-        {REVIEWS.length > 0 && (
-          <div className="mt-20">
-            <h3 className="display text-3xl text-navy-900">{t("Home.reviewsTitle")}</h3>
-            <ul className="mt-8 grid gap-5 md:grid-cols-3">
-              {REVIEWS.map((r, i) => (
-                <Reveal as="li" key={r.name + i} delay={i} className="rounded-3xl border border-navy-900/10 bg-white p-8">
-                  <figure>
-                    <blockquote className="font-display text-xl leading-snug text-navy-900">“{r.quote}”</blockquote>
-                    <figcaption className="mt-6 text-sm text-muted">
-                      <span className="font-semibold text-navy-900">{r.name}</span>
-                      {r.trip && <span> · {r.trip}</span>}
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        )}
-      </Container>
 
       {/* ───────────── 6 · FAQ: icon cards, first one open, a contact card that follows the scroll ───────────── */}
       <section className="relative isolate mt-28 md:mt-40" aria-labelledby="faq-title">
@@ -438,54 +416,37 @@ export default async function HomePage({ params }: Props) {
         </Container>
       </section>
 
-      {/* ───────────── 7 · Final call to action: one navy composition that flows straight into the footer ───────────── */}
+      {/* ───────────── 7 · Why choose us: a dark band that flows straight into the footer ───────────── */}
       {/* `-mb-24` cancels the footer's top margin, so the two dark areas touch with no ivory gap. */}
-      <section className="relative isolate -mb-24 mt-28 overflow-clip bg-navy-900 pb-24 pt-24 text-center text-white md:mt-40 md:pb-28 md:pt-32" aria-labelledby="cta-title">
+      <section className="relative isolate -mb-24 mt-24 overflow-clip bg-navy-900 py-16 text-white md:mt-32 md:py-20" aria-labelledby="why-title">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div data-parallax="-0.1" className="absolute left-1/2 top-1/2 w-[1100px] max-w-none -translate-x-1/2 -translate-y-1/2 text-white/[0.07]">
+          <div data-parallax="-0.1" className="absolute left-1/2 top-1/2 w-[1100px] max-w-none -translate-x-1/2 -translate-y-1/2 text-white/[0.06]">
             <Topography />
           </div>
-          <div data-parallax="0.12" className="absolute -bottom-48 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-gold-500/20 blur-3xl" />
+          <div data-parallax="0.1" className="absolute -right-24 -top-24 size-[360px] rounded-full bg-gold-500/15 blur-3xl" />
         </div>
         <Container>
-          <Reveal>
-            <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-500">
-              <span aria-hidden className="h-px w-10 bg-gold-500" />
-              {t("Hero.eyebrow")}
-              <span aria-hidden className="h-px w-10 bg-gold-500" />
-            </p>
-            <h2 id="cta-title" className="display mx-auto mt-6 max-w-3xl text-balance text-5xl text-white sm:text-6xl md:text-7xl">
-              {t("Home.ctaTitle")}
-            </h2>
-            <p className="mx-auto mt-6 max-w-md text-lg text-slate-300">{t("Home.ctaBody")}</p>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <ButtonLink href="/vehicles" size="lg">
-                {t("Hero.bookYourRide")}
-              </ButtonLink>
-              <Link
-                href="/contact"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-white/40 px-7 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                {t("Nav.contact")}
-              </Link>
-            </div>
-          </Reveal>
-
-          {/* Reassurance row: only things the booking system really does. */}
-          <ul className="mx-auto mt-16 grid max-w-4xl gap-4 text-left sm:grid-cols-3">
-            {[
-              { icon: CalendarX, text: t("Vehicle.policyFree", { hours: RENTAL_POLICY.freeCancellationHoursBeforePickup }) },
-              { icon: ShieldCheck, text: t("Vehicle.deposit") },
-              { icon: Coins, text: t("Trust.affordableRates") },
-            ].map(({ icon: Icon, text }, i) => (
-              <Reveal as="li" key={text} delay={i} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gold-500/15 text-gold-500">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <span className="pt-1.5 text-sm leading-snug text-slate-200">{text}</span>
-              </Reveal>
-            ))}
-          </ul>
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_2.2fr] lg:gap-14">
+            <Reveal className="flex items-center gap-5">
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-gold-500/50 bg-gold-500/10 text-gold-500">
+                <ShieldCheck className="size-8" aria-hidden />
+              </span>
+              <div>
+                <h2 id="why-title" className="font-display text-2xl leading-tight text-white sm:text-3xl">
+                  {t("Home.whyTitle")}
+                </h2>
+                <p className="mt-2 text-slate-300">{t("Brand.tagline")}</p>
+              </div>
+            </Reveal>
+            <ul className="grid grid-cols-2 gap-y-8 md:grid-cols-4 md:divide-x md:divide-white/15">
+              {why.map(({ icon: Icon, label }, i) => (
+                <Reveal as="li" key={label} delay={i} className="flex flex-col items-center gap-3 px-4 text-center">
+                  <Icon className="size-8 text-gold-500" strokeWidth={1.5} aria-hidden />
+                  <span className="text-sm font-semibold leading-snug text-white">{label}</span>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
         </Container>
       </section>
     </>
