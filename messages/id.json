@@ -1,0 +1,97 @@
+{
+  "Metadata": {
+    "title": "Timor Fleet — Rental Mobil di Timor-Leste",
+    "description": "Sewa mobil dan jelajahi Timor-Leste. Lepas kunci atau dengan sopir, harga USD transparan, pemesanan mudah."
+  },
+  "Brand": {
+    "name": "Timor Fleet",
+    "tagline": "Mitra Tepercaya Anda di Setiap Jalan Timor."
+  },
+  "Nav": {
+    "home": "Beranda",
+    "vehicles": "Kendaraan",
+    "aboutUs": "Tentang Kami",
+    "deals": "Promo",
+    "contact": "Kontak",
+    "bookNow": "Pesan Sekarang",
+    "language": "Bahasa",
+    "menu": "Menu"
+  },
+  "Hero": {
+    "title": "Sewa Mobil & Jelajahi Timor-Leste",
+    "bookYourRide": "Pesan Mobil Anda",
+    "exploreFleet": "Lihat Armada"
+  },
+  "Search": {
+    "startDateTime": "Tanggal/Jam Mulai",
+    "endDateTime": "Tanggal/Jam Selesai",
+    "serviceType": "Jenis Layanan",
+    "searchCars": "Cari Mobil",
+    "invalidRange": "Waktu selesai harus setelah waktu mulai."
+  },
+  "Catalog": {
+    "eyebrow": "Pilih Kendaraan Anda",
+    "title": "Beragam Pilihan Kendaraan",
+    "from": "Mulai dari",
+    "viewDetails": "Lihat Detail",
+    "noResults": "Tidak ada kendaraan tersedia pada tanggal yang dipilih."
+  },
+  "Trust": {
+    "wellMaintained": "Kendaraan Terawat",
+    "affordableRates": "Tarif Terjangkau",
+    "easyBooking": "Pemesanan Mudah",
+    "support": "Dukungan 24/7"
+  },
+  "Units": {
+    "perDay": "hari",
+    "perHour": "jam",
+    "seats": "{count} kursi"
+  },
+  "Enums": {
+    "serviceType": {
+      "SELF_DRIVE": "Lepas Kunci",
+      "WITH_DRIVER": "Dengan Sopir"
+    },
+    "transmission": {
+      "MANUAL": "Manual",
+      "AUTOMATIC": "Otomatis"
+    },
+    "vehicleCategory": {
+      "ECONOMY": { "name": "Mobil Ekonomi", "description": "Pas untuk dalam kota & perjalanan singkat" },
+      "SUV": { "name": "SUV", "description": "Lebih lega untuk keluarga & petualangan" },
+      "LUXURY": { "name": "Mobil Mewah", "description": "Berkendara penuh gaya & kenyamanan" },
+      "VAN": { "name": "Van", "description": "Cocok untuk rombongan & perjalanan bisnis" },
+      "PICKUP": { "name": "Pikap", "description": "Tangguh untuk medan berat & muatan besar" }
+    },
+    "bookingStatus": {
+      "PENDING_PAYMENT": "Menunggu Pembayaran",
+      "WAITING_VERIFICATION": "Menunggu Verifikasi",
+      "CONFIRMED": "Terkonfirmasi",
+      "ONGOING": "Sedang Berjalan",
+      "COMPLETED": "Selesai",
+      "CANCELLED": "Dibatalkan",
+      "EXPIRED": "Kedaluwarsa"
+    },
+    "paymentMethod": {
+      "STRIPE": "Kartu (Stripe)",
+      "BANK_TRANSFER": "Transfer Bank",
+      "CASH": "Tunai"
+    },
+    "tripStatus": {
+      "ASSIGNED": "Ditugaskan",
+      "EN_ROUTE": "Dalam Perjalanan",
+      "PICKED_UP": "Penumpang Dijemput",
+      "COMPLETED": "Selesai"
+    }
+  },
+  "Errors": {
+    "generic": "Terjadi kesalahan. Silakan coba lagi.",
+    "vehicleUnavailable": "Kendaraan ini sudah tidak tersedia pada tanggal yang dipilih.",
+    "bookingLockExpired": "Penahanan pemesanan 15 menit telah berakhir. Silakan cari lagi."
+  },
+  "NotFound": {
+    "title": "Halaman tidak ditemukan",
+    "description": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
+    "backHome": "Kembali ke Beranda"
+  }
+}

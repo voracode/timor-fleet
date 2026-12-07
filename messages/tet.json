@@ -1,0 +1,97 @@
+{
+  "Metadata": {
+    "title": "Timor Fleet — Aluga Kareta iha Timor-Leste",
+    "description": "Aluga kareta no esplora Timor-Leste. Kondús rasik ka ho drivér, presu USD klaru, rezerva fasil."
+  },
+  "Brand": {
+    "name": "Timor Fleet",
+    "tagline": "Ita-nia Parseiru Fiar iha Dalan Timor Hotu-hotu."
+  },
+  "Nav": {
+    "home": "Uma",
+    "vehicles": "Veíkulu",
+    "aboutUs": "Kona-ba Ami",
+    "deals": "Oferta",
+    "contact": "Kontaktu",
+    "bookNow": "Rezerva Agora",
+    "language": "Lia",
+    "menu": "Menu"
+  },
+  "Hero": {
+    "title": "Aluga Kareta & Esplora Timor-Leste",
+    "bookYourRide": "Rezerva Ita-nia Kareta",
+    "exploreFleet": "Haree Kareta Sira"
+  },
+  "Search": {
+    "startDateTime": "Data/Oras Hahú",
+    "endDateTime": "Data/Oras Remata",
+    "serviceType": "Tipu Servisu",
+    "searchCars": "Buka Kareta",
+    "invalidRange": "Oras remata tenke depois oras hahú."
+  },
+  "Catalog": {
+    "eyebrow": "Hili Ita-nia Kareta",
+    "title": "Veíkulu Barak Atu Hili",
+    "from": "Hahú husi",
+    "viewDetails": "Haree Detallu",
+    "noResults": "La iha veíkulu disponível ba data sira ne'ebé ita hili."
+  },
+  "Trust": {
+    "wellMaintained": "Veíkulu Mantein Di'ak",
+    "affordableRates": "Presu Bele Selu",
+    "easyBooking": "Prosesu Rezerva Fasil",
+    "support": "Apoiu 24/7"
+  },
+  "Units": {
+    "perDay": "loron",
+    "perHour": "oras",
+    "seats": "Asentu {count}"
+  },
+  "Enums": {
+    "serviceType": {
+      "SELF_DRIVE": "Kondús Rasik",
+      "WITH_DRIVER": "Ho Drivér"
+    },
+    "transmission": {
+      "MANUAL": "Manuál",
+      "AUTOMATIC": "Automátiku"
+    },
+    "vehicleCategory": {
+      "ECONOMY": { "name": "Kareta Ekonómiku", "description": "Di'ak ba viajen iha sidade no dalan badak" },
+      "SUV": { "name": "SUV", "description": "Espasu luan ba família no aventura" },
+      "LUXURY": { "name": "Kareta Luksu", "description": "Viaja ho estilu no konfortu" },
+      "VAN": { "name": "Van", "description": "Di'ak ba grupu no viajen negósiu" },
+      "PICKUP": { "name": "Pikap", "description": "Forte ba dalan todan no kareta lori sasán" }
+    },
+    "bookingStatus": {
+      "PENDING_PAYMENT": "Hein Pagamentu",
+      "WAITING_VERIFICATION": "Hein Verifikasaun",
+      "CONFIRMED": "Konfirmadu",
+      "ONGOING": "Hala'o Hela",
+      "COMPLETED": "Kompletu",
+      "CANCELLED": "Kansela",
+      "EXPIRED": "Espira"
+    },
+    "paymentMethod": {
+      "STRIPE": "Kartaun (Stripe)",
+      "BANK_TRANSFER": "Transferénsia Bankária",
+      "CASH": "Osan Kontante"
+    },
+    "tripStatus": {
+      "ASSIGNED": "Hetan Tarefa",
+      "EN_ROUTE": "Iha Dalan",
+      "PICKED_UP": "Foti Ona",
+      "COMPLETED": "Kompletu"
+    }
+  },
+  "Errors": {
+    "generic": "Iha sala ruma. Favór tenta fali.",
+    "vehicleUnavailable": "Veíkulu ne'e la disponível tan ba data sira ne'ebé ita hili.",
+    "bookingLockExpired": "Tempu reserva minutu 15 nian remata ona. Favór buka fali."
+  },
+  "NotFound": {
+    "title": "La hetan pájina",
+    "description": "Pájina ne'ebé ita buka la existe ka muda ona.",
+    "backHome": "Fila ba Uma"
+  }
+}

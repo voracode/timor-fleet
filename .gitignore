@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# generated
+src/generated/
+*.tsbuildinfo
+
+# env — never commit real secrets
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+Thumbs.db
+npm-debug.log*
+coverage/
+
+# local object-storage / uploads (MinIO dev data)
+.minio/

@@ -1,0 +1,97 @@
+{
+  "Metadata": {
+    "title": "Timor Fleet — Aluguer de Automóveis em Timor-Leste",
+    "description": "Alugue um carro e explore Timor-Leste. Sem ou com motorista, preços transparentes em USD, reserva simples."
+  },
+  "Brand": {
+    "name": "Timor Fleet",
+    "tagline": "O Seu Parceiro de Confiança em Todas as Estradas de Timor."
+  },
+  "Nav": {
+    "home": "Início",
+    "vehicles": "Veículos",
+    "aboutUs": "Sobre Nós",
+    "deals": "Ofertas",
+    "contact": "Contacto",
+    "bookNow": "Reservar Agora",
+    "language": "Idioma",
+    "menu": "Menu"
+  },
+  "Hero": {
+    "title": "Alugue um Carro e Explore Timor-Leste",
+    "bookYourRide": "Reserve o Seu Carro",
+    "exploreFleet": "Ver a Frota"
+  },
+  "Search": {
+    "startDateTime": "Data/Hora de Início",
+    "endDateTime": "Data/Hora de Fim",
+    "serviceType": "Tipo de Serviço",
+    "searchCars": "Pesquisar Carros",
+    "invalidRange": "A hora de fim deve ser posterior à hora de início."
+  },
+  "Catalog": {
+    "eyebrow": "Escolha o Seu Carro",
+    "title": "Uma Vasta Gama de Veículos",
+    "from": "Desde",
+    "viewDetails": "Ver Detalhes",
+    "noResults": "Não há veículos disponíveis para as datas selecionadas."
+  },
+  "Trust": {
+    "wellMaintained": "Veículos Bem Mantidos",
+    "affordableRates": "Preços Acessíveis",
+    "easyBooking": "Reserva Simples",
+    "support": "Apoio 24/7"
+  },
+  "Units": {
+    "perDay": "dia",
+    "perHour": "hora",
+    "seats": "{count, plural, one {# lugar} other {# lugares}}"
+  },
+  "Enums": {
+    "serviceType": {
+      "SELF_DRIVE": "Sem Motorista",
+      "WITH_DRIVER": "Com Motorista"
+    },
+    "transmission": {
+      "MANUAL": "Manual",
+      "AUTOMATIC": "Automática"
+    },
+    "vehicleCategory": {
+      "ECONOMY": { "name": "Carro Económico", "description": "Ideal para a cidade e viagens curtas" },
+      "SUV": { "name": "SUV", "description": "Mais espaço para a família e a aventura" },
+      "LUXURY": { "name": "Carro de Luxo", "description": "Viaje com estilo e conforto" },
+      "VAN": { "name": "Carrinha", "description": "Ótima para grupos e viagens de negócios" },
+      "PICKUP": { "name": "Pick-up", "description": "Feita para estradas difíceis e cargas pesadas" }
+    },
+    "bookingStatus": {
+      "PENDING_PAYMENT": "Pagamento Pendente",
+      "WAITING_VERIFICATION": "A Aguardar Verificação",
+      "CONFIRMED": "Confirmada",
+      "ONGOING": "Em Curso",
+      "COMPLETED": "Concluída",
+      "CANCELLED": "Cancelada",
+      "EXPIRED": "Expirada"
+    },
+    "paymentMethod": {
+      "STRIPE": "Cartão (Stripe)",
+      "BANK_TRANSFER": "Transferência Bancária",
+      "CASH": "Numerário"
+    },
+    "tripStatus": {
+      "ASSIGNED": "Atribuída",
+      "EN_ROUTE": "A Caminho",
+      "PICKED_UP": "Cliente Recolhido",
+      "COMPLETED": "Concluída"
+    }
+  },
+  "Errors": {
+    "generic": "Ocorreu um erro. Por favor, tente novamente.",
+    "vehicleUnavailable": "Este veículo já não está disponível para as datas selecionadas.",
+    "bookingLockExpired": "A reserva temporária de 15 minutos expirou. Por favor, pesquise novamente."
+  },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "description": "A página que procura não existe ou foi movida.",
+    "backHome": "Voltar ao Início"
+  }
+}

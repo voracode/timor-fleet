@@ -1,0 +1,97 @@
+{
+  "Metadata": {
+    "title": "Timor Fleet — Car Rental in Timor-Leste",
+    "description": "Rent a car and explore Timor-Leste. Self-drive or with a driver, transparent USD pricing, easy booking."
+  },
+  "Brand": {
+    "name": "Timor Fleet",
+    "tagline": "Your Trusted Partner on Every Timor Road."
+  },
+  "Nav": {
+    "home": "Home",
+    "vehicles": "Vehicles",
+    "aboutUs": "About Us",
+    "deals": "Deals",
+    "contact": "Contact",
+    "bookNow": "Book Now",
+    "language": "Language",
+    "menu": "Menu"
+  },
+  "Hero": {
+    "title": "Rent a Car & Explore Timor-Leste",
+    "bookYourRide": "Book Your Ride",
+    "exploreFleet": "Explore Fleet"
+  },
+  "Search": {
+    "startDateTime": "Start Date/Time",
+    "endDateTime": "End Date/Time",
+    "serviceType": "Service Type",
+    "searchCars": "Search Cars",
+    "invalidRange": "The end time must be after the start time."
+  },
+  "Catalog": {
+    "eyebrow": "Choose Your Ride",
+    "title": "Wide Range of Vehicles",
+    "from": "From",
+    "viewDetails": "View Details",
+    "noResults": "No vehicles are available for the selected dates."
+  },
+  "Trust": {
+    "wellMaintained": "Well-Maintained Vehicles",
+    "affordableRates": "Affordable Rates",
+    "easyBooking": "Easy Booking Process",
+    "support": "24/7 Support"
+  },
+  "Units": {
+    "perDay": "day",
+    "perHour": "hour",
+    "seats": "{count, plural, one {# seat} other {# seats}}"
+  },
+  "Enums": {
+    "serviceType": {
+      "SELF_DRIVE": "Self-Drive",
+      "WITH_DRIVER": "With Driver"
+    },
+    "transmission": {
+      "MANUAL": "Manual",
+      "AUTOMATIC": "Automatic"
+    },
+    "vehicleCategory": {
+      "ECONOMY": { "name": "Economy Car", "description": "Perfect for city rides & short trips" },
+      "SUV": { "name": "SUV", "description": "More space for family & adventure" },
+      "LUXURY": { "name": "Luxury Car", "description": "Travel in style & comfort" },
+      "VAN": { "name": "Van", "description": "Great for group & business trips" },
+      "PICKUP": { "name": "Pickup Truck", "description": "Built for rough roads & heavy loads" }
+    },
+    "bookingStatus": {
+      "PENDING_PAYMENT": "Pending Payment",
+      "WAITING_VERIFICATION": "Waiting Verification",
+      "CONFIRMED": "Confirmed",
+      "ONGOING": "Ongoing",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled",
+      "EXPIRED": "Expired"
+    },
+    "paymentMethod": {
+      "STRIPE": "Card (Stripe)",
+      "BANK_TRANSFER": "Bank Transfer",
+      "CASH": "Cash"
+    },
+    "tripStatus": {
+      "ASSIGNED": "Assigned",
+      "EN_ROUTE": "En Route",
+      "PICKED_UP": "Picked Up",
+      "COMPLETED": "Completed"
+    }
+  },
+  "Errors": {
+    "generic": "Something went wrong. Please try again.",
+    "vehicleUnavailable": "This vehicle is no longer available for the selected dates.",
+    "bookingLockExpired": "Your 15-minute booking hold has expired. Please search again."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to Home"
+  }
+}
