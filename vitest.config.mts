@@ -6,6 +6,9 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["src/**/*.test.ts", "prisma/**/*.test.ts"],
+    // Integration tests boot a real Postgres engine (PGlite) and apply all migrations.
+    testTimeout: 60_000,
+    hookTimeout: 120_000,
     // Tests must pass regardless of the developer machine's timezone.
     env: { TZ: "UTC" },
   },
