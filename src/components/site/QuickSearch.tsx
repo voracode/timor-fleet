@@ -50,7 +50,7 @@ export function QuickSearch({
   }
 
   return (
-    <Card className={cn("p-4 sm:p-5", floating && "shadow-xl shadow-navy-900/10", className)}>
+    <Card className={cn("p-4 sm:p-6", floating && "border-white/70! bg-white/80! shadow-2xl shadow-navy-900/10 backdrop-blur-xl", className)}>
       <form onSubmit={submit} className="grid gap-4 md:grid-cols-[1fr_1fr_1fr_auto] md:items-end">
         <Field label={t("startDateTime")} htmlFor={`${id}-start`}>
           <div className="relative">

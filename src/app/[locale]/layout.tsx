@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Fraunces, Inter, Montserrat } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -8,6 +8,10 @@ import "../globals.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
 const montserrat = Montserrat({ subsets: ["latin", "latin-ext"], variable: "--font-montserrat", weight: ["600", "700", "800"], display: "swap" });
+// Serif for the public site's headings (luxury editorial feel). Variable font: any weight 100–900.
+const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-fraunces", display: "swap" });
+
+const MOTION_FLAG = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")`;
 
 type Props = {
   children: React.ReactNode;
@@ -29,7 +33,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${inter.variable} ${montserrat.variable}`}>
+    // suppressHydrationWarning: a tiny inline script in the public layout adds `motion` to <html> before first paint.
+    <html lang={locale} className={`${inter.variable} ${montserrat.variable} ${fraunces.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Runs before first paint so scroll-reveal content never flashes visible-then-hidden. Skipped for reduced motion. */}
+        <script dangerouslySetInnerHTML={{ __html: MOTION_FLAG }} />
+      </head>
       <body className="min-h-screen bg-white text-ink antialiased">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

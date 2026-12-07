@@ -7,6 +7,9 @@
   --color-crimson-600: #a61c3c;
   --color-crimson-700: #8c1632;
   --color-gold-500: #d4af37;
+  /* Darker gold for TEXT on ivory (4.8:1 — AA). gold-500 is decorative only. */
+  --color-gold-700: #8a6a12;
+  --color-ivory: #faf9f6;
   --color-surface: #f8fafc;
   --color-ink: #0f172a;
   --color-muted: #475569;
@@ -14,6 +17,7 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: var(--font-montserrat), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -25,4 +29,172 @@ body {
   background: #ffffff;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* ───────────────────────── public site theme: luxury minimal ───────────────────────── */
+
+/* Every `font-display` heading inside the public site becomes the serif face, so inner pages match the home page. */
+.site-theme {
+  --font-display: var(--font-serif);
+  background: var(--color-ivory);
+}
+.site-theme .font-display {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* Large editorial headings (home page). */
+.site-theme .display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+.site-theme .display em {
+  font-style: normal;
+  color: var(--color-crimson-600);
+}
+
+/* Header: translucent ivory; gains a hairline once the page scrolls; slides away while reading down. */
+.site-header {
+  background: color-mix(in srgb, var(--color-ivory) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
+}
+html[data-scrolled="1"] .site-header {
+  border-bottom-color: rgb(15 23 42 / 0.08);
+}
+html[data-nav="hidden"] .site-header:not(:focus-within) {
+  transform: translate3d(0, -100%, 0);
+}
+
+/* Nav link: underline grows from the left (transform only). */
+.nav-link {
+  position: relative;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-navy-900);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: var(--color-crimson-600);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Horizontal carousel without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* FAQ accordion chevron turns when open. */
+details[open] > summary .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-chevron {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ───────────────────────── motion (all animated properties are transform / opacity) ───────────────────────── */
+
+/* Scroll reveal: fade-in + slide-up. `html.motion` is only added when the visitor has NOT asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+  }
+  html.motion [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  html.motion [data-parallax] {
+    will-change: transform;
+  }
+  html.motion [data-progress] {
+    transform: scale(0);
+  }
+}
+
+/* Magnetic buttons + tilt/spotlight cards: only for a real mouse. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-magnetic] {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  [data-tilt] {
+    position: relative;
+    overflow: hidden;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-tilt].is-hot {
+    transition-duration: 0.15s;
+  }
+  /* Spotlight: a soft radial glow that is MOVED with transform (never repainted as a changing gradient). */
+  [data-tilt]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 460px;
+    height: 460px;
+    margin: -230px 0 0 -230px;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(circle closest-side, rgb(212 175 55 / 0.26), rgb(212 175 55 / 0) 100%);
+    opacity: 0;
+    transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+    transition: opacity 0.35s;
+  }
+  [data-tilt].is-hot::after {
+    opacity: 1;
+  }
+}
+
+/* Lenis (smooth scroll) base rules. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Visitors who asked for less motion: nothing moves, everything is simply visible. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

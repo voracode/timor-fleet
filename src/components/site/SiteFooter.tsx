@@ -7,7 +7,7 @@ export async function SiteFooter() {
   const t = await getTranslations();
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-20 bg-navy-900 text-slate-300 print:hidden">
+    <footer className="mt-24 bg-navy-900 text-slate-300 print:hidden">
       <Container className="grid gap-8 py-12 md:grid-cols-3">
         <div>
           <p className="font-display text-2xl font-extrabold tracking-wide text-white">
@@ -28,7 +28,7 @@ export async function SiteFooter() {
         </ul>
       </Container>
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-1 py-5 text-xs text-slate-400 sm:flex-row sm:justify-between">
+        <Container className="flex flex-col gap-1 pb-24 pt-5 text-xs text-slate-400 sm:flex-row sm:justify-between md:pb-5">
           <p>{t("Footer.rights", { year })}</p>
           <p>{t("Footer.photoCredits")}</p>
         </Container>

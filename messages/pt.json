@@ -20,7 +20,8 @@
     "signIn": "Entrar",
     "signOut": "Sair",
     "dashboard": "Painel",
-    "closeMenu": "Fechar menu"
+    "closeMenu": "Fechar menu",
+    "skipToContent": "Saltar para o conteúdo"
   },
   "Footer": {
     "address": "Díli, Timor-Leste",
@@ -30,7 +31,9 @@
   "Hero": {
     "title": "Alugue um Carro e Explore Timor-Leste",
     "bookYourRide": "Reserve o Seu Carro",
-    "exploreFleet": "Ver a Frota"
+    "exploreFleet": "Ver a Frota",
+    "eyebrow": "Díli · Timor-Leste",
+    "subtitle": "Carros e SUVs bem cuidados, com ou sem motorista. Preços claros em dólares americanos, reserva em poucos minutos."
   },
   "Search": {
     "startDateTime": "Data/Hora de Início",
@@ -468,11 +471,26 @@
       "AUTOMATIC": "Automática"
     },
     "vehicleCategory": {
-      "ECONOMY": { "name": "Carro Económico", "description": "Ideal para a cidade e viagens curtas" },
-      "SUV": { "name": "SUV", "description": "Mais espaço para a família e a aventura" },
-      "LUXURY": { "name": "Carro de Luxo", "description": "Viaje com estilo e conforto" },
-      "VAN": { "name": "Carrinha", "description": "Ótima para grupos e viagens de negócios" },
-      "PICKUP": { "name": "Pick-up", "description": "Feita para estradas difíceis e cargas pesadas" }
+      "ECONOMY": {
+        "name": "Carro Económico",
+        "description": "Ideal para a cidade e viagens curtas"
+      },
+      "SUV": {
+        "name": "SUV",
+        "description": "Mais espaço para a família e a aventura"
+      },
+      "LUXURY": {
+        "name": "Carro de Luxo",
+        "description": "Viaje com estilo e conforto"
+      },
+      "VAN": {
+        "name": "Carrinha",
+        "description": "Ótima para grupos e viagens de negócios"
+      },
+      "PICKUP": {
+        "name": "Pick-up",
+        "description": "Feita para estradas difíceis e cargas pesadas"
+      }
     },
     "bookingStatus": {
       "PENDING_PAYMENT": "Pagamento Pendente",
@@ -563,7 +581,8 @@
     "all": "Todos",
     "none": "—",
     "retry": "Tentar novamente",
-    "done": "Concluído"
+    "done": "Concluído",
+    "backToTop": "Voltar ao topo"
   },
   "Errors": {
     "generic": "Ocorreu um erro. Por favor, tente novamente.",
@@ -622,5 +641,49 @@
     "title": "Página não encontrada",
     "description": "A página que procura não existe ou foi movida.",
     "backHome": "Voltar ao Início"
+  },
+  "Home": {
+    "barHint": "Datas, carro, pronto.",
+    "valueEyebrow": "Porquê a Timor Fleet",
+    "valueTitle": "Simples, claro e pronto quando precisar",
+    "valueMaintainedBody": "Revistos periodicamente e inspecionados em cada entrega, para que o carro que levanta seja o carro que lhe prometemos.",
+    "valueRatesBody": "Todos os preços são em dólares americanos. A diária, a caução e a taxa de atraso são mostradas antes de pagar.",
+    "valueBookingBody": "Escolha as datas, envie o seu documento uma só vez e pague com cartão, transferência bancária ou dinheiro.",
+    "valueSupportBody": "A nossa equipa em Díli está a um telefonema de distância sempre que precisar de ajuda na estrada.",
+    "fleetEyebrow": "A frota",
+    "fleetTitle": "Encontre o carro certo para a sua viagem",
+    "fleetAll": "Ver todos os veículos",
+    "carouselLabel": "Veículos em destaque",
+    "carouselPrev": "Veículos anteriores",
+    "carouselNext": "Veículos seguintes",
+    "stepsEyebrow": "Como funciona",
+    "stepsTitle": "Três passos até à estrada",
+    "step1Title": "Escolha as datas",
+    "step1Body": "Indique a hora de levantamento e de devolução (hora de Díli) e veja exatamente que veículos estão livres.",
+    "step2Title": "Verifique e pague",
+    "step2Body": "Envie o seu documento uma só vez. Reservamos o carro durante {minutes} minutos enquanto paga com cartão, transferência bancária ou dinheiro.",
+    "step3Title": "Levante e siga",
+    "step3Body": "Levante o carro ou deixe o motorista conduzir. Depois, é só aproveitar a estrada.",
+    "proofEyebrow": "Bom saber",
+    "proofTitle": "Com o que pode contar",
+    "statVehicles": "veículos na frota",
+    "statTypes": "tipos de veículo",
+    "statLanguages": "idiomas",
+    "statPayments": "formas de pagamento",
+    "reviewsTitle": "Palavras dos nossos viajantes",
+    "faqEyebrow": "Perguntas",
+    "faqTitle": "Respondemos antes de perguntar",
+    "faq1Q": "O que preciso para alugar um carro?",
+    "faq1A": "Carta de condução válida e uma foto do seu documento de identificação ou passaporte. Envia-o uma só vez ao reservar; é guardado de forma privada e usado apenas para verificar a reserva.",
+    "faq2Q": "Como pago?",
+    "faq2A": "Com cartão, transferência bancária ou dinheiro. Os preços são em dólares americanos e o detalhe completo é mostrado antes de confirmar.",
+    "faq3Q": "Posso reservar um carro com motorista?",
+    "faq3A": "Sim. Escolha “Com motorista” na pesquisa e atribuiremos um motorista à sua viagem.",
+    "faq4Q": "Posso cancelar a reserva?",
+    "faq4A": "Sim. O cancelamento é gratuito até {hours} horas antes do levantamento.",
+    "faq5Q": "A caução é reembolsável?",
+    "faq5A": "Sim. É devolvida após a inspeção de devolução e o valor é mostrado na página de cada veículo.",
+    "ctaTitle": "A sua estrada em Timor espera por si",
+    "ctaBody": "Escolha as datas e esteja na estrada ainda hoje."
   }
 }

@@ -20,7 +20,8 @@
     "signIn": "Masuk",
     "signOut": "Keluar",
     "dashboard": "Dasbor",
-    "closeMenu": "Tutup menu"
+    "closeMenu": "Tutup menu",
+    "skipToContent": "Langsung ke konten"
   },
   "Footer": {
     "address": "Dili, Timor-Leste",
@@ -30,7 +31,9 @@
   "Hero": {
     "title": "Sewa Mobil & Jelajahi Timor-Leste",
     "bookYourRide": "Pesan Mobil Anda",
-    "exploreFleet": "Lihat Armada"
+    "exploreFleet": "Lihat Armada",
+    "eyebrow": "Dili · Timor-Leste",
+    "subtitle": "Mobil dan SUV terawat, dengan atau tanpa pengemudi. Harga jelas dalam dolar AS, pesan dalam hitungan menit."
   },
   "Search": {
     "startDateTime": "Tanggal/Jam Mulai",
@@ -468,11 +471,26 @@
       "AUTOMATIC": "Otomatis"
     },
     "vehicleCategory": {
-      "ECONOMY": { "name": "Mobil Ekonomi", "description": "Pas untuk dalam kota & perjalanan singkat" },
-      "SUV": { "name": "SUV", "description": "Lebih lega untuk keluarga & petualangan" },
-      "LUXURY": { "name": "Mobil Mewah", "description": "Berkendara penuh gaya & kenyamanan" },
-      "VAN": { "name": "Van", "description": "Cocok untuk rombongan & perjalanan bisnis" },
-      "PICKUP": { "name": "Pikap", "description": "Tangguh untuk medan berat & muatan besar" }
+      "ECONOMY": {
+        "name": "Mobil Ekonomi",
+        "description": "Pas untuk dalam kota & perjalanan singkat"
+      },
+      "SUV": {
+        "name": "SUV",
+        "description": "Lebih lega untuk keluarga & petualangan"
+      },
+      "LUXURY": {
+        "name": "Mobil Mewah",
+        "description": "Berkendara penuh gaya & kenyamanan"
+      },
+      "VAN": {
+        "name": "Van",
+        "description": "Cocok untuk rombongan & perjalanan bisnis"
+      },
+      "PICKUP": {
+        "name": "Pikap",
+        "description": "Tangguh untuk medan berat & muatan besar"
+      }
     },
     "bookingStatus": {
       "PENDING_PAYMENT": "Menunggu Pembayaran",
@@ -563,7 +581,8 @@
     "all": "Semua",
     "none": "—",
     "retry": "Coba lagi",
-    "done": "Selesai"
+    "done": "Selesai",
+    "backToTop": "Kembali ke atas"
   },
   "Errors": {
     "generic": "Terjadi kesalahan. Silakan coba lagi.",
@@ -622,5 +641,49 @@
     "title": "Halaman tidak ditemukan",
     "description": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
     "backHome": "Kembali ke Beranda"
+  },
+  "Home": {
+    "barHint": "Tanggal, mobil, selesai.",
+    "valueEyebrow": "Mengapa Timor Fleet",
+    "valueTitle": "Tenang, jelas, dan siap saat Anda butuh",
+    "valueMaintainedBody": "Diservis berkala dan diperiksa setiap serah terima, sehingga mobil yang Anda ambil sesuai dengan yang kami janjikan.",
+    "valueRatesBody": "Semua harga dalam dolar AS. Tarif harian, deposit, dan tarif kelebihan jam ditampilkan sebelum Anda membayar.",
+    "valueBookingBody": "Pilih tanggal, unggah identitas sekali saja, lalu bayar dengan kartu, transfer bank, atau tunai.",
+    "valueSupportBody": "Tim kami di Dili siap dihubungi kapan pun Anda butuh bantuan di jalan.",
+    "fleetEyebrow": "Armada",
+    "fleetTitle": "Temukan mobil yang cocok untuk perjalanan Anda",
+    "fleetAll": "Lihat semua kendaraan",
+    "carouselLabel": "Kendaraan pilihan",
+    "carouselPrev": "Kendaraan sebelumnya",
+    "carouselNext": "Kendaraan berikutnya",
+    "stepsEyebrow": "Cara kerja",
+    "stepsTitle": "Tiga langkah menuju jalan",
+    "step1Title": "Pilih tanggal",
+    "step1Body": "Tentukan waktu ambil dan kembali (waktu Dili) dan lihat kendaraan mana yang tersedia.",
+    "step2Title": "Verifikasi dan bayar",
+    "step2Body": "Unggah identitas sekali saja. Kami menahan mobil Anda selama {minutes} menit sementara Anda membayar dengan kartu, transfer bank, atau tunai.",
+    "step3Title": "Ambil dan berangkat",
+    "step3Body": "Ambil mobil Anda, atau biarkan pengemudi yang membawa. Lalu nikmati perjalanan.",
+    "proofEyebrow": "Perlu diketahui",
+    "proofTitle": "Yang bisa Anda andalkan",
+    "statVehicles": "kendaraan di armada",
+    "statTypes": "jenis kendaraan",
+    "statLanguages": "bahasa",
+    "statPayments": "cara bayar",
+    "reviewsTitle": "Kata para pelancong kami",
+    "faqEyebrow": "Pertanyaan",
+    "faqTitle": "Dijawab sebelum Anda bertanya",
+    "faq1Q": "Apa yang saya perlukan untuk menyewa mobil?",
+    "faq1A": "SIM yang masih berlaku dan foto identitas atau paspor Anda. Anda mengunggahnya sekali saat memesan; disimpan secara privat dan hanya dipakai untuk memverifikasi pesanan.",
+    "faq2Q": "Bagaimana cara membayar?",
+    "faq2A": "Dengan kartu, transfer bank, atau tunai. Harga dalam dolar AS dan rincian lengkap ditampilkan sebelum Anda mengonfirmasi.",
+    "faq3Q": "Bisakah memesan mobil dengan pengemudi?",
+    "faq3A": "Bisa. Pilih “Dengan pengemudi” saat mencari dan kami akan menugaskan pengemudi untuk perjalanan Anda.",
+    "faq4Q": "Bisakah saya membatalkan pesanan?",
+    "faq4A": "Bisa. Pembatalan gratis hingga {hours} jam sebelum pengambilan.",
+    "faq5Q": "Apakah deposit dapat dikembalikan?",
+    "faq5A": "Ya. Deposit dikembalikan setelah pemeriksaan pengembalian, dan jumlahnya ditampilkan di halaman setiap kendaraan.",
+    "ctaTitle": "Jalan Timor Anda menanti",
+    "ctaBody": "Pilih tanggal dan berangkat hari ini."
   }
 }

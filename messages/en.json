@@ -20,7 +20,8 @@
     "signIn": "Sign in",
     "signOut": "Sign out",
     "dashboard": "Dashboard",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content"
   },
   "Footer": {
     "address": "Dili, Timor-Leste",
@@ -30,7 +31,9 @@
   "Hero": {
     "title": "Rent a Car & Explore Timor-Leste",
     "bookYourRide": "Book Your Ride",
-    "exploreFleet": "Explore Fleet"
+    "exploreFleet": "Explore Fleet",
+    "eyebrow": "Dili · Timor-Leste",
+    "subtitle": "Well-kept cars and SUVs, with or without a driver. Clear prices in US dollars, booked in minutes."
   },
   "Search": {
     "startDateTime": "Start Date/Time",
@@ -468,11 +471,26 @@
       "AUTOMATIC": "Automatic"
     },
     "vehicleCategory": {
-      "ECONOMY": { "name": "Economy Car", "description": "Perfect for city rides & short trips" },
-      "SUV": { "name": "SUV", "description": "More space for family & adventure" },
-      "LUXURY": { "name": "Luxury Car", "description": "Travel in style & comfort" },
-      "VAN": { "name": "Van", "description": "Great for group & business trips" },
-      "PICKUP": { "name": "Pickup Truck", "description": "Built for rough roads & heavy loads" }
+      "ECONOMY": {
+        "name": "Economy Car",
+        "description": "Perfect for city rides & short trips"
+      },
+      "SUV": {
+        "name": "SUV",
+        "description": "More space for family & adventure"
+      },
+      "LUXURY": {
+        "name": "Luxury Car",
+        "description": "Travel in style & comfort"
+      },
+      "VAN": {
+        "name": "Van",
+        "description": "Great for group & business trips"
+      },
+      "PICKUP": {
+        "name": "Pickup Truck",
+        "description": "Built for rough roads & heavy loads"
+      }
     },
     "bookingStatus": {
       "PENDING_PAYMENT": "Pending Payment",
@@ -563,7 +581,8 @@
     "all": "All",
     "none": "—",
     "retry": "Try again",
-    "done": "Done"
+    "done": "Done",
+    "backToTop": "Back to top"
   },
   "Errors": {
     "generic": "Something went wrong. Please try again.",
@@ -622,5 +641,49 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has moved.",
     "backHome": "Back to Home"
+  },
+  "Home": {
+    "barHint": "Dates, car, done.",
+    "valueEyebrow": "Why Timor Fleet",
+    "valueTitle": "Calm, clear and ready when you are",
+    "valueMaintainedBody": "Serviced on schedule and inspected at every handover, so the car you collect is the car you were promised.",
+    "valueRatesBody": "Every price is in US dollars. The daily rate, deposit and overtime rate are shown before you pay.",
+    "valueBookingBody": "Choose your dates, upload your ID once, then pay by card, bank transfer or cash.",
+    "valueSupportBody": "Our team in Dili is a call away whenever you need help on the road.",
+    "fleetEyebrow": "The fleet",
+    "fleetTitle": "Find the car that fits your journey",
+    "fleetAll": "View all vehicles",
+    "carouselLabel": "Featured vehicles",
+    "carouselPrev": "Previous vehicles",
+    "carouselNext": "Next vehicles",
+    "stepsEyebrow": "How it works",
+    "stepsTitle": "Three steps to the road",
+    "step1Title": "Choose your dates",
+    "step1Body": "Pick your pick-up and return time in Dili time and see exactly which vehicles are free.",
+    "step2Title": "Verify and pay",
+    "step2Body": "Upload your ID once. We hold your car for {minutes} minutes while you pay by card, bank transfer or cash.",
+    "step3Title": "Collect and go",
+    "step3Body": "Pick up your car, or let your driver take the wheel. Then simply enjoy the road.",
+    "proofEyebrow": "Good to know",
+    "proofTitle": "What you can count on",
+    "statVehicles": "vehicles in the fleet",
+    "statTypes": "vehicle types",
+    "statLanguages": "languages",
+    "statPayments": "ways to pay",
+    "reviewsTitle": "Words from our travellers",
+    "faqEyebrow": "Questions",
+    "faqTitle": "Answered before you ask",
+    "faq1Q": "What do I need to rent a car?",
+    "faq1A": "A valid driving licence and a photo of your ID or passport. You upload it once while booking; it is stored privately and used only to verify your booking.",
+    "faq2Q": "How do I pay?",
+    "faq2A": "By card, bank transfer or cash. Prices are in US dollars and the full breakdown is shown before you confirm.",
+    "faq3Q": "Can I book a car with a driver?",
+    "faq3A": "Yes. Choose “With driver” when you search and we will assign a driver to your trip.",
+    "faq4Q": "Can I cancel my booking?",
+    "faq4A": "Yes. Cancellation is free up to {hours} hours before pick-up.",
+    "faq5Q": "Is the security deposit refundable?",
+    "faq5A": "Yes. It is refunded after the return inspection, and the amount is shown on each vehicle page.",
+    "ctaTitle": "Your Timor road is waiting",
+    "ctaBody": "Choose your dates and be on the road today."
   }
 }
