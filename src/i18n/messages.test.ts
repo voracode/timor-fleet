@@ -1,3 +1,4 @@
+import { TYPE, parse, type MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { describe, expect, it } from "vitest";
 import en from "../../messages/en.json";
 import id from "../../messages/id.json";
@@ -15,8 +16,23 @@ function flatten(obj: unknown, prefix = ""): Record<string, string> {
   return out;
 }
 
-/** ICU argument names used in a message: "{count, plural, …}" → "count" */
-const args = (s: string) => [...new Set([...s.matchAll(/\{(\w+)[,}]/g)].map((m) => m[1]))].sort();
+/** ICU argument names used in a message, via a real ICU parser: "{count, plural, one {# day} other {# days}}" → ["count"] */
+function args(message: string): string[] {
+  const names = new Set<string>();
+  const walk = (nodes: MessageFormatElement[]) => {
+    for (const n of nodes) {
+      if (n.type === TYPE.literal || n.type === TYPE.pound) continue;
+      if (n.type === TYPE.tag) {
+        walk(n.children);
+        continue;
+      }
+      names.add(n.value);
+      if (n.type === TYPE.plural || n.type === TYPE.select) for (const opt of Object.values(n.options)) walk(opt.value);
+    }
+  };
+  walk(parse(message));
+  return [...names].sort();
+}
 
 const source = flatten(en);
 

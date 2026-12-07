@@ -72,7 +72,12 @@ export function clearedSessionCookie(secure: boolean): string {
 
 /** Resolve the signed-in, active user for a request, or null. */
 export async function authenticate(req: Request, deps: { db: Db; authSecret: string }): Promise<AuthUser | null> {
-  const userId = await verifySession(readCookie(req, SESSION_COOKIE), deps.authSecret);
+  return authenticateToken(readCookie(req, SESSION_COOKIE), deps);
+}
+
+/** Same as `authenticate` but from a raw cookie value (used by server components via next/headers). */
+export async function authenticateToken(token: string | undefined, deps: { db: Db; authSecret: string }): Promise<AuthUser | null> {
+  const userId = await verifySession(token, deps.authSecret);
   if (!userId) return null;
   const user = await deps.db.user.findUnique({
     where: { id: userId },

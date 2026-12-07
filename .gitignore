@@ -23,3 +23,7 @@ coverage/
 
 # local object-storage / uploads (MinIO dev data)
 .minio/
+
+# local dev database (npm run dev:db) and dev file storage
+.devdb/
+.dev-storage/

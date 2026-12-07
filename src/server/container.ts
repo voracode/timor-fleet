@@ -3,11 +3,13 @@
  * Services never import this; they receive what they need as arguments (so tests inject fakes).
  * Only route handlers call getContainer().
  */
+import path from "node:path";
 import Redis from "ioredis";
 import { loadConfig, type AppConfig } from "./config";
 import { createDb, type Db } from "./db";
 import { MemoryKeyValueStore, RedisKeyValueStore, type KeyValueStore } from "./kv";
 import { StripeSdkGateway, type StripeGateway } from "./payments/gateway";
+import { LocalDiskStorage } from "./storage/local";
 import { S3ObjectStorage, type ObjectStorage } from "./storage/s3";
 import { ApiError } from "./http";
 
@@ -42,11 +44,18 @@ export function getContainer(): Container {
     kv = new MemoryKeyValueStore();
   }
 
+  let storage: ObjectStorage | undefined;
+  if (config.s3) storage = new S3ObjectStorage(config.s3);
+  else if (!config.isProduction) {
+    console.warn("[storage] S3 not configured — using signed local-disk storage in .dev-storage (development only)");
+    storage = new LocalDiskStorage(path.join(process.cwd(), ".dev-storage"), config.appUrl, config.authSecret);
+  }
+
   instance = {
     config,
     db: createDb(config.databaseUrl),
     kv,
-    storage: config.s3 ? new S3ObjectStorage(config.s3) : undefined,
+    storage,
     stripe: config.stripe ? new StripeSdkGateway(config.stripe) : undefined,
   };
   return instance;

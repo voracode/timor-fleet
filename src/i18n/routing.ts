@@ -34,3 +34,8 @@ export const localeNames: Record<Locale, string> = {
 export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && (locales as readonly string[]).includes(value);
 }
+
+/** Narrow a route param to a Locale (the locale layout already 404s unknown ones, so falling back is safe). */
+export function toLocale(value: string): Locale {
+  return isLocale(value) ? value : defaultLocale;
+}
