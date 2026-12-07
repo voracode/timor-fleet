@@ -567,3 +567,26 @@ model NotificationTemplate {
   @@unique([eventCode, channel])
   @@map("notification_templates")
 }
+
+// ───────────────────────── 14. contact_messages ─────────────────────────
+
+/// Messages sent through the public "Contact us" form. Staff read them in the back office and mark them handled
+/// (the staff member is recorded in the audit log).
+model ContactMessage {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name      String    @db.VarChar(120)
+  email     String    @db.VarChar(254)
+  phone     String?   @db.VarChar(32)
+  /// Optional topic or booking reference typed by the visitor.
+  subject   String?   @db.VarChar(160)
+  message   String    @db.VarChar(2000)
+  /// Language of the page the visitor wrote from (en / tet / pt / id) — tells staff which language to answer in.
+  locale    String    @db.VarChar(5)
+  ipAddress String?   @map("ip_address") @db.VarChar(45)
+  /// NULL = still open.
+  handledAt DateTime? @map("handled_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([handledAt, createdAt])
+  @@map("contact_messages")
+}

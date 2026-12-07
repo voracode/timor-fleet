@@ -269,6 +269,7 @@
       "bookings": "Pesanan",
       "fleet": "Armada",
       "customers": "Pelanggan",
+      "messages": "Pesan",
       "reports": "Laporan",
       "backToSite": "Kembali ke situs",
       "title": "Back office"
@@ -436,6 +437,18 @@
       "vehicle": "Kendaraan",
       "ownerOnly": "Hanya pemilik yang dapat melihat laporan keuangan.",
       "empty": "Tidak ada data untuk bulan ini."
+    },
+    "messages": {
+      "title": "Pesan dari pengunjung",
+      "filterOpen": "Terbuka",
+      "filterHandled": "Selesai",
+      "filterAll": "Semua",
+      "none": "Tidak ada pesan di sini.",
+      "markHandled": "Tandai selesai",
+      "reopen": "Buka lagi",
+      "handledOn": "Selesai pada {date}",
+      "replyEmail": "Balas lewat email",
+      "language": "Bahasa"
     }
   },
   "Driver": {
@@ -686,5 +699,24 @@
     "dealsCta": "Lihat promo kami",
     "dealsStamp": "Pembatalan gratis",
     "whyTitle": "Mengapa memilih Timor Fleet?"
+  },
+  "ContactForm": {
+    "title": "Kirim pesan kepada kami",
+    "intro": "Sampaikan kebutuhan Anda dan kami akan membalas lewat email atau telepon pada jam operasional.",
+    "name": "Nama lengkap",
+    "email": "Email",
+    "phone": "Telepon / WhatsApp",
+    "optional": "opsional",
+    "subject": "Subjek",
+    "subjectPlaceholder": "Mis. Van dengan sopir hari Sabtu",
+    "message": "Pesan",
+    "messagePlaceholder": "Ada yang bisa kami bantu?",
+    "send": "Kirim pesan",
+    "sending": "Mengirim…",
+    "successTitle": "Pesan terkirim",
+    "successBody": "Terima kasih. Pesan Anda sudah kami terima dan akan dibalas pada jam operasional.",
+    "sendAnother": "Kirim pesan lain",
+    "whatsapp": "Chat lewat WhatsApp",
+    "privacy": "Data Anda hanya kami gunakan untuk membalas pesan Anda."
   }
 }

@@ -269,6 +269,7 @@
       "bookings": "Bookings",
       "fleet": "Fleet",
       "customers": "Customers",
+      "messages": "Messages",
       "reports": "Reports",
       "backToSite": "Back to website",
       "title": "Back office"
@@ -436,6 +437,18 @@
       "vehicle": "Vehicle",
       "ownerOnly": "Only the owner can see financial reports.",
       "empty": "No data for this month."
+    },
+    "messages": {
+      "title": "Contact messages",
+      "filterOpen": "Open",
+      "filterHandled": "Handled",
+      "filterAll": "All",
+      "none": "No messages here.",
+      "markHandled": "Mark as handled",
+      "reopen": "Reopen",
+      "handledOn": "Handled on {date}",
+      "replyEmail": "Reply by email",
+      "language": "Language"
     }
   },
   "Driver": {
@@ -686,5 +699,24 @@
     "dealsCta": "See our deals",
     "dealsStamp": "Free cancellation",
     "whyTitle": "Why choose Timor Fleet?"
+  },
+  "ContactForm": {
+    "title": "Send us a message",
+    "intro": "Tell us what you need and we will reply by email or phone during opening hours.",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone / WhatsApp",
+    "optional": "optional",
+    "subject": "Subject",
+    "subjectPlaceholder": "e.g. Van with a driver on Saturday",
+    "message": "Message",
+    "messagePlaceholder": "How can we help?",
+    "send": "Send message",
+    "sending": "Sending…",
+    "successTitle": "Message sent",
+    "successBody": "Thank you. We have received your message and will reply during opening hours.",
+    "sendAnother": "Send another message",
+    "whatsapp": "Chat on WhatsApp",
+    "privacy": "We only use your details to answer your message."
   }
 }

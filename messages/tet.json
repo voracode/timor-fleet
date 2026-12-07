@@ -269,6 +269,7 @@
       "bookings": "Rezerva sira",
       "fleet": "Frota",
       "customers": "Kliente sira",
+      "messages": "Mensajen",
       "reports": "Relatóriu",
       "backToSite": "Fila ba sítiu",
       "title": "Ofisina laran"
@@ -436,6 +437,18 @@
       "vehicle": "Veíkulu",
       "ownerOnly": "Na'in deit mak bele haree relatóriu finanseiru.",
       "empty": "La iha dadus ba fulan ne'e."
+    },
+    "messages": {
+      "title": "Mensajen husi vizitante",
+      "filterOpen": "Loke",
+      "filterHandled": "Remata ona",
+      "filterAll": "Hotu",
+      "none": "La iha mensajen iha ne'e.",
+      "markHandled": "Marka hanesan remata",
+      "reopen": "Loke fali",
+      "handledOn": "Remata iha {date}",
+      "replyEmail": "Responde liuhosi emailu",
+      "language": "Lian"
     }
   },
   "Driver": {
@@ -686,5 +699,24 @@
     "dealsCta": "Haree ami-nia oferta",
     "dealsStamp": "Kansela livre",
     "whyTitle": "Tanbasá hili Timor Fleet?"
+  },
+  "ContactForm": {
+    "title": "Haruka mensajen ba ami",
+    "intro": "Hakerek saida mak imi presiza no ami sei responde liuhosi emailu ka telefone durante oras servisu.",
+    "name": "Naran kompletu",
+    "email": "Emailu",
+    "phone": "Telefone / WhatsApp",
+    "optional": "opsionál",
+    "subject": "Asuntu",
+    "subjectPlaceholder": "Ezemplu: Van ho drivér iha Sábadu",
+    "message": "Mensajen",
+    "messagePlaceholder": "Oinsá mak ami bele ajuda?",
+    "send": "Haruka mensajen",
+    "sending": "Haruka hela…",
+    "successTitle": "Mensajen haruka ona",
+    "successBody": "Obrigadu. Ami simu ona imi-nia mensajen no sei responde durante oras servisu.",
+    "sendAnother": "Haruka mensajen seluk",
+    "whatsapp": "Koalia liuhosi WhatsApp",
+    "privacy": "Ami uza de'it imi-nia dadus atu responde imi-nia mensajen."
   }
 }

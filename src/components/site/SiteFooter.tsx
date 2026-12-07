@@ -2,9 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui";
-
-/** Payment methods shown as neutral wordmark chips (brand names are not translated). */
-const PAYMENTS = ["VISA", "MASTERCARD", "UNIONPAY", "MOSAN", "TUQR"] as const;
+import { PaymentLogos } from "./PaymentLogos";
 
 const SOCIALS = [
   {
@@ -106,13 +104,7 @@ export async function SiteFooter() {
 
         <div>
           <p className={heading}>{t("Footer.payTitle")}</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {PAYMENTS.map((name) => (
-              <li key={name} className="inline-flex h-9 items-center rounded-lg bg-white px-3.5 text-[11px] font-extrabold tracking-[0.14em] text-navy-900">
-                {name}
-              </li>
-            ))}
-          </ul>
+          <PaymentLogos />
         </div>
       </Container>
 

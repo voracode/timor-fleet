@@ -98,11 +98,6 @@ export default async function HomePage({ params }: Props) {
       {/* ───────────── 1 · Hero: ridges, a tais pattern field and a disc as parallax layers, the car, copy and a feature strip ───────────── */}
       <section className="relative isolate overflow-clip bg-gradient-to-b from-gold-500/[0.12] via-ivory to-ivory">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          {/* Tais pattern field + a gradient disc, centred behind the car. */}
-          <div data-parallax="-0.06" className="absolute -right-[30%] top-[28%] aspect-square w-[640px] max-w-none text-navy-900/[0.16] md:right-0 md:-top-24 md:w-[860px]">
-            <div className="absolute inset-[22%] rounded-full bg-gradient-to-br from-gold-500/45 via-gold-500/[0.12] to-transparent ring-1 ring-gold-500/30" />
-            <Tais className="absolute inset-0" />
-          </div>
           <div data-parallax="0.03" className="absolute inset-x-0 bottom-0 h-[46%] text-navy-900/[0.07]">
             <Ridges layer={1} className="size-full" />
           </div>
@@ -116,7 +111,7 @@ export default async function HomePage({ params }: Props) {
 
         <Container className="pt-10 md:pt-16">
           <div className="grid items-center gap-8 md:grid-cols-[1fr_1.05fr] md:gap-4">
-            <Reveal>
+            <Reveal className="relative z-10">
               <div data-parallax="0.04">
                 <Eyebrow>{t("Hero.eyebrow")}</Eyebrow>
                 <h1 className="display mt-6 text-[clamp(2.75rem,6vw,5rem)] text-navy-900">
@@ -137,7 +132,12 @@ export default async function HomePage({ params }: Props) {
             </Reveal>
 
             <Reveal delay={2} className="mt-6 md:mt-0">
-              <div data-parallax="0.14" className="relative mx-auto aspect-[1096/640] w-full max-w-xl md:max-w-none">
+              {/* No parallax on the car: the tais field and the gold disc are centred on it, so all three stay locked together. */}
+              <div className="relative mx-auto aspect-[1096/640] w-full max-w-xl md:max-w-none">
+                <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[150%] max-w-none -translate-x-1/2 -translate-y-1/2 text-navy-900/[0.16]">
+                  <div className="absolute inset-[22%] rounded-full bg-gradient-to-br from-gold-500/45 via-gold-500/[0.12] to-transparent ring-1 ring-gold-500/30" />
+                  <Tais className="absolute inset-0" />
+                </div>
                 {/* Soft ground shadow so the cut-out sits on the road instead of floating. */}
                 <div aria-hidden className="absolute inset-x-[10%] bottom-[7%] h-8 rounded-full bg-navy-900/30 blur-2xl" />
                 <Image src="/brand/hero-pajero-sport-2.webp" alt="Mitsubishi Pajero Sport" fill priority sizes="(min-width: 768px) 52vw, 100vw" className="relative object-contain" />
@@ -145,7 +145,7 @@ export default async function HomePage({ params }: Props) {
             </Reveal>
           </div>
 
-          <Reveal className="mt-10 pb-24 md:mt-12">
+          <Reveal className="relative z-10 mt-10 pb-24 md:mt-12">
             {/* Just icons and text: no bar or card behind them. */}
             <ul className="grid grid-cols-2 gap-y-6 py-5 md:grid-cols-4 md:divide-x md:divide-navy-900/15">
               {strip.map(({ icon: Icon, label }) => (

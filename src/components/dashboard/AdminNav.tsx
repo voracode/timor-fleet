@@ -1,6 +1,6 @@
 "use client";
 
-import { BarChart3, CalendarRange, CarFront, ClipboardList, Globe, LayoutDashboard, Users } from "lucide-react";
+import { BarChart3, CalendarRange, CarFront, ClipboardList, Globe, LayoutDashboard, MessageSquare, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/components/ui";
@@ -11,6 +11,7 @@ const ITEMS = [
   { href: "/admin/bookings", key: "bookings", icon: ClipboardList },
   { href: "/admin/fleet", key: "fleet", icon: CarFront },
   { href: "/admin/customers", key: "customers", icon: Users },
+  { href: "/admin/messages", key: "messages", icon: MessageSquare },
   { href: "/admin/reports", key: "reports", icon: BarChart3, ownerOnly: true },
 ] as const;
 

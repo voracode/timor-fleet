@@ -148,30 +148,6 @@ details[open] > .faq-body {
   }
 }
 
-/* Back-to-top: a gold ring that expands and fades (transform + opacity only), only while the button is visible. */
-.btt::before {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 9999px;
-  border: 2px solid var(--color-gold-500);
-  opacity: 0;
-  pointer-events: none;
-}
-.btt[data-show="1"]::before {
-  animation: btt-pulse 2.2s ease-out infinite;
-}
-@keyframes btt-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1.75);
-    opacity: 0;
-  }
-}
-
 /* Lenis (smooth scroll) base rules. */
 html.lenis,
 html.lenis body {

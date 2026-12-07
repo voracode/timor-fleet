@@ -26,6 +26,7 @@ const TABLES = [
   "driver_profiles",
   "customer_profiles",
   "notification_templates",
+  "contact_messages",
   "users",
 ];
 
