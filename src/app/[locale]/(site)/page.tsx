@@ -1,4 +1,5 @@
 import { CalendarCheck, Coins, Headset, Wrench } from "lucide-react";
+import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -37,9 +38,6 @@ export default async function HomePage({ params }: Props) {
     return [{ category, from: inCat[0]!.basePricePerDay.toString(), image: parseImages(withPhoto.imagesJson)[0] }];
   });
 
-  const heroVehicle = vehicles.find((v) => v.model.includes("Pajero") && parseImages(v.imagesJson).length > 0) ?? vehicles.find((v) => parseImages(v.imagesJson).length > 0);
-  const heroImage = heroVehicle ? parseImages(heroVehicle.imagesJson)[0] : undefined;
-
   const range = defaultRentalRange();
   const trust = [
     { icon: Wrench, label: t("Trust.wellMaintained") },
@@ -65,15 +63,9 @@ export default async function HomePage({ params }: Props) {
               </ButtonLink>
             </div>
           </div>
-          <div>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-white shadow-2xl shadow-navy-900/15 ring-1 ring-black/5">
-              <VehiclePhoto image={heroImage} sizes="(min-width: 768px) 50vw, 100vw" priority fallbackAlt={t("Brand.name")} />
-            </div>
-            {heroImage && (
-              <p className="mt-2 text-right text-xs text-slate-500">
-                {t("Vehicle.photoBy", { author: heroImage.credit, license: heroImage.license })}
-              </p>
-            )}
+          {/* Transparent cut-out (no background box): the car sits directly on the hero colour. */}
+          <div className="relative mx-auto aspect-[739/415] w-full max-w-xl md:max-w-none">
+            <Image src="/brand/hero-pajero-sport.webp" alt="Mitsubishi Pajero Sport" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-contain" />
           </div>
         </Container>
       </section>
